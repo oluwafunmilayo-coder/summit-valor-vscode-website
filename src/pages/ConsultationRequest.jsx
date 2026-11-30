@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { FiArrowLeft, FiExternalLink } from "react-icons/fi";
+import { FiArrowLeft, FiExternalLink, FiLoader } from "react-icons/fi";
 import { Link, Navigate, useParams } from "react-router-dom";
 import Footer from "../components/Footer";
 import Navbar from "../components/Navbar";
 import { consultationOptions } from "../data/consultations";
-import { createEmailDraftHref } from "../utils/createEmailDraftHref";
+import { submitWeb3Form } from "../utils/submitWeb3Form";
 
 const bookingUrl =
   "https://calendar.zoho.com/zc/view/slot-booking/0801123cc907696a26b97f2861fbe2480000256cc47d898c78c0b6791873ba76c7522b60168515bd934faeb14ad2d05f6d60561986413cee07700de8290dfc8e";
@@ -19,25 +19,35 @@ export default function ConsultationRequest() {
     ? consultationOptions[packageId]
     : null;
   const reduceMotion = useReducedMotion();
+  const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
-  const [emailDraft, setEmailDraft] = useState("");
+  const [error, setError] = useState("");
 
   if (!consultation) {
     return <Navigate to="/services#consultation-options" replace />;
   }
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
-    const fields = Object.fromEntries(
-      new FormData(event.currentTarget).entries()
-    );
-    const mailto = createEmailDraftHref(
-      `Consultation request: ${consultation.name}`,
-      fields
-    );
-    setEmailDraft(mailto);
-    setSuccess(true);
-    window.location.href = mailto;
+    setLoading(true);
+    setError("");
+    const form = event.currentTarget;
+
+    try {
+      await submitWeb3Form(
+        form,
+        `Consultation request: ${consultation.name}`
+      );
+      setSuccess(true);
+    } catch (submitError) {
+      setError(
+        submitError instanceof Error
+          ? submitError.message
+          : "We couldn't send your request. Please try again."
+      );
+    } finally {
+      setLoading(false);
+    }
   };
 
   const inputClassName =
@@ -104,19 +114,12 @@ export default function ConsultationRequest() {
                 className="px-6 py-8 sm:px-10 sm:py-10"
               >
                 <h2 className="text-2xl font-semibold">
-                  Your email draft is ready
+                  Your consultation details are received
                 </h2>
                 <p className="mt-3 leading-7 text-gray-600">
-                  Your email app should open with your consultation details.
-                  Review the message and press Send before choosing an
-                  appointment. This website does not send it automatically.
+                  Your request has been sent to Summit Valor. Choose an
+                  available appointment time below.
                 </p>
-                <a
-                  href={emailDraft}
-                  className="mt-5 inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[#5B21B6] px-6 py-3 font-semibold text-white transition-colors hover:bg-[#4C1D95]"
-                >
-                  Open email draft
-                </a>
                 <div className="mt-6 overflow-hidden rounded-xl border border-gray-200 bg-white">
                   <iframe
                     src={bookingUrl}
@@ -149,6 +152,13 @@ export default function ConsultationRequest() {
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-6 p-6 sm:p-8">
+                <input
+                  type="checkbox"
+                  name="botcheck"
+                  className="hidden"
+                  tabIndex={-1}
+                  aria-hidden="true"
+                />
                 <input
                   type="hidden"
                   name="subject"
@@ -287,34 +297,34 @@ export default function ConsultationRequest() {
                   No payment is collected through this form.
                 </p>
 
-                <p className="rounded-lg border border-purple-100 bg-purple-50 px-4 py-3 text-sm leading-6 text-purple-950">
-                  Submitting opens your email app with these details. Review
-                  the message and press Send there.
-                </p>
-
-                {success && (
+                {error && (
                   <div
-                    role="status"
-                    className="rounded-lg border border-purple-200 bg-purple-50 px-4 py-3 text-sm text-purple-900"
+                    role="alert"
+                    className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
                   >
-                    <p>
-                      If your email app did not open, use this link to open the
-                      prepared draft.
-                    </p>
-                    <a
-                      href={emailDraft}
-                      className="mt-2 inline-flex font-semibold underline"
-                    >
-                      Open email draft
-                    </a>
+                    {error}
                   </div>
                 )}
 
                 <button
                   type="submit"
-                  className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-[#5B21B6] px-6 py-3 font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#4C1D95] active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5B21B6] motion-reduce:transform-none sm:w-auto"
+                  disabled={loading}
+                  className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-[#5B21B6] px-6 py-3 font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#4C1D95] active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5B21B6] disabled:cursor-not-allowed disabled:opacity-70 motion-reduce:transform-none sm:w-auto"
                 >
-                  Open Email App
+                  {loading && (
+                    <motion.span
+                      animate={reduceMotion ? undefined : { rotate: 360 }}
+                      transition={{
+                        duration: 0.9,
+                        ease: "linear",
+                        repeat: Infinity,
+                      }}
+                      aria-hidden="true"
+                    >
+                      <FiLoader />
+                    </motion.span>
+                  )}
+                  {loading ? "Sending request..." : "Request Consultation"}
                 </button>
               </form>
             )}

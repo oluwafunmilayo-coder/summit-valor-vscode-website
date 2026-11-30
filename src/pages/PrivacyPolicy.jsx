@@ -35,6 +35,11 @@ export default function PrivacyPolicy() {
           updates.
         </p>
 
+        <p className="mt-4 text-gray-600 leading-8">
+          Contact and consultation form submissions are processed by Web3Forms
+          to deliver your enquiry to Summit Valor.
+        </p>
+
         <h2 className="mt-10 text-2xl font-bold">
           Contact Us
         </h2>
