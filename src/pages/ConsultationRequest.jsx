@@ -35,13 +35,21 @@ export default function ConsultationRequest() {
     try {
       const response = await fetch("/api/contact", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
         body: JSON.stringify({
           type: "consultation",
           ...Object.fromEntries(new FormData(event.currentTarget).entries()),
         }),
       });
-      const data = await response.json();
+      let data = null;
+      try {
+        data = await response.json();
+      } catch {
+        data = null;
+      }
 
       if (response.ok && data.success) {
         setSuccessMessage(data.message || "");

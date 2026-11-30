@@ -125,12 +125,30 @@ export default async function handler(req, res) {
 
   try {
     const resend = new Resend(process.env.RESEND_API_KEY);
+    const from =
+      process.env.RESEND_FROM_EMAIL ||
+      "Summit Valor <hello@summitvalor.com.ng>";
+    const to =
+      process.env.RESEND_TO_EMAIL || "hello@summitvalor.com.ng";
+    const html = Object.entries(fields)
+      .filter(([, value]) => value)
+      .map(
+        ([field, value]) =>
+          `<p><strong>${field.replaceAll("_", " ")}</strong><br>${value
+            .replaceAll("&", "&amp;")
+            .replaceAll("<", "&lt;")
+            .replaceAll(">", "&gt;")
+            .replaceAll("\n", "<br>")}</p>`
+      )
+      .join("");
+
     const { error } = await resend.emails.send({
-      from: "Summit Valor <noreply@summitvalor.com.ng>",
-      to: "hello@summitvalor.com.ng",
+      from,
+      to,
       replyTo: fields.email,
       subject,
       text,
+      html,
     });
 
     if (error) {
