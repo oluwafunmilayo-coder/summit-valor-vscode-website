@@ -1,21 +1,17 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { FiCheck, FiLoader } from "react-icons/fi";
+import { FiMail } from "react-icons/fi";
 import { useSearchParams } from "react-router-dom";
 import Footer from "../components/Footer";
 import Navbar from "../components/Navbar";
 import { consultationOptions } from "../data/consultations";
+import { createEmailDraftHref } from "../utils/createEmailDraftHref";
 
 const bookingUrl = "https://cal.com/summitvalor/operations-discovery-call";
 
 export default function Contact() {
-  const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
-  const [successMessage, setSuccessMessage] = useState("");
-  const [error, setError] = useState("");
-  const [fallbackMailto, setFallbackMailto] = useState(
-    "mailto:hello@summitvalor.com.ng"
-  );
+  const [emailDraft, setEmailDraft] = useState("");
   const [searchParams] = useSearchParams();
   const consultationOption = searchParams.get("consultation");
   const consultation = Object.prototype.hasOwnProperty.call(
@@ -25,68 +21,16 @@ export default function Contact() {
     ? consultationOptions[consultationOption].name
     : "";
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
-    setLoading(true);
-    setError("");
-
-    const form = e.currentTarget;
-    const formData = new FormData(form);
-    const emailBody = Array.from(formData.entries())
-      .map(
-        ([field, value]) =>
-          `${String(field).replaceAll("_", " ")}:\n${String(value)}`
-      )
-      .join("\n\n");
-    setFallbackMailto(
-      `mailto:hello@summitvalor.com.ng?subject=${encodeURIComponent(
-        "Contact form submission"
-      )}&body=${encodeURIComponent(emailBody)}`
+    const fields = Object.fromEntries(new FormData(e.currentTarget).entries());
+    const mailto = createEmailDraftHref(
+      "New contact inquiry",
+      fields
     );
-
-    try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          type: "contact",
-          ...Object.fromEntries(formData.entries()),
-        }),
-      });
-
-      let data = null;
-      try {
-        data = await response.json();
-      } catch {
-        data = null;
-      }
-
-      if (response.ok && data.success) {
-        setSuccessMessage(
-          data.message ||
-            "We've received your message and appreciate you reaching out to Summit Valor. Our team will get back to you within 1–2 business days."
-        );
-        setSuccess(true);
-        form.reset();
-        window.setTimeout(() => {
-          window.location.assign(bookingUrl);
-        }, 1200);
-      } else {
-        setError(
-          data?.message ||
-            "Something went wrong while sending your message. Please try again."
-        );
-      }
-    } catch {
-      setError(
-        "Our message service is temporarily unavailable. Please email us directly using the link below."
-      );
-    } finally {
-      setLoading(false);
-    }
+    setEmailDraft(mailto);
+    setSuccess(true);
+    window.location.href = mailto;
   };
 
   return (
@@ -123,33 +67,30 @@ export default function Contact() {
           {success ? (
             <div className="mx-auto max-w-2xl text-center">
               <div className="rounded-3xl border border-purple-100 bg-[#FAF8F5] p-8 sm:p-12">
-                <motion.span
-                  initial={{ scale: 0, rotate: -30 }}
-                  animate={{ scale: 1, rotate: 0 }}
-                  transition={{ type: "spring", stiffness: 240, damping: 16 }}
-                  className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-purple-100 text-purple-700"
-                  aria-hidden="true"
-                >
-                  <FiCheck size={28} />
-                </motion.span>
+                <span className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-purple-100 text-purple-700">
+                  <FiMail size={26} aria-hidden="true" />
+                </span>
                 <h2 className="text-3xl font-bold text-gray-900 sm:text-4xl">
-                  Thank You!
+                  Email draft ready
                 </h2>
                 <p className="mt-6 text-lg leading-8 text-gray-600">
-                  {successMessage}
-                </p>
-                <p className="mt-6 text-base leading-7 text-gray-600">
-                  Your message was sent successfully. We&apos;re taking you to
-                  the booking page now. If you are not redirected, use the
-                  button below to schedule a Strategy Call.
+                  Your email app should open with your message filled in.
+                  Review it and press Send. This website does not send the
+                  message automatically.
                 </p>
 
                 <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:justify-center">
                   <a
+                    href={emailDraft}
+                    className="inline-flex items-center justify-center rounded-xl bg-purple-700 px-8 py-4 font-semibold text-white transition hover:bg-purple-800"
+                  >
+                    Open Email Draft
+                  </a>
+                  <a
                     href={bookingUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center justify-center rounded-xl bg-purple-700 px-8 py-4 font-semibold text-white transition hover:bg-purple-800"
+                    className="inline-flex items-center justify-center rounded-xl border border-purple-700 px-8 py-4 font-semibold text-purple-700 transition hover:bg-purple-50"
                   >
                     Book Your Strategy Call
                   </a>
@@ -316,46 +257,38 @@ export default function Contact() {
                 </select>
               </div>
 
-              {error && (
+              <p className="rounded-lg border border-purple-100 bg-purple-50 px-4 py-3 text-sm text-purple-950">
+                Submitting opens your email app with these details. Review the
+                message and press Send there.
+              </p>
+
+              {success && (
                 <div
-                  role="alert"
-                  className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+                  role="status"
+                  className="rounded-xl border border-purple-200 bg-purple-50 px-4 py-3 text-sm text-purple-900"
                 >
-                  <p>{error}</p>
+                  <p>
+                    If your email app did not open, use the button below to
+                    open the prepared draft.
+                  </p>
                   <a
-                    href={fallbackMailto}
+                    href={emailDraft}
                     className="mt-2 inline-flex font-semibold underline"
                   >
-                    Email Summit Valor directly
+                    Open email draft
                   </a>
                 </div>
               )}
 
               <button
                 type="submit"
-                disabled={loading}
-                aria-live="polite"
-                className="w-full rounded-xl bg-purple-700 px-8 py-4 font-semibold text-white transition hover:bg-purple-800 disabled:cursor-not-allowed disabled:opacity-70"
+                className="w-full rounded-xl bg-purple-700 px-8 py-4 font-semibold text-white transition hover:bg-purple-800"
               >
-                <span className="inline-flex items-center justify-center gap-2">
-                  {loading && (
-                    <motion.span
-                      animate={{ rotate: 360 }}
-                      transition={{
-                        duration: 0.9,
-                        ease: "linear",
-                        repeat: Infinity,
-                      }}
-                      aria-hidden="true"
-                    >
-                      <FiLoader />
-                    </motion.span>
-                  )}
-                  {loading ? "Sending..." : "Send Message"}
-                </span>
+                Open Email App
               </button>
               <p className="text-center text-sm text-gray-500">
-                We typically respond within 1–2 business days.
+                We typically respond within 1–2 business days after receiving
+                your email.
               </p>
             </form>
           )}

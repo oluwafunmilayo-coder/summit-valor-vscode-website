@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { FiArrowLeft, FiExternalLink, FiLoader } from "react-icons/fi";
+import { FiArrowLeft, FiExternalLink } from "react-icons/fi";
 import { Link, Navigate, useParams } from "react-router-dom";
 import Footer from "../components/Footer";
 import Navbar from "../components/Navbar";
 import { consultationOptions } from "../data/consultations";
+import { createEmailDraftHref } from "../utils/createEmailDraftHref";
 
 const bookingUrl =
   "https://calendar.zoho.com/zc/view/slot-booking/0801123cc907696a26b97f2861fbe2480000256cc47d898c78c0b6791873ba76c7522b60168515bd934faeb14ad2d05f6d60561986413cee07700de8290dfc8e";
@@ -18,55 +19,25 @@ export default function ConsultationRequest() {
     ? consultationOptions[packageId]
     : null;
   const reduceMotion = useReducedMotion();
-  const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
-  const [successMessage, setSuccessMessage] = useState("");
-  const [error, setError] = useState("");
+  const [emailDraft, setEmailDraft] = useState("");
 
   if (!consultation) {
     return <Navigate to="/services#consultation-options" replace />;
   }
 
-  const handleSubmit = async (event) => {
+  const handleSubmit = (event) => {
     event.preventDefault();
-    setLoading(true);
-    setError("");
-
-    try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          type: "consultation",
-          ...Object.fromEntries(new FormData(event.currentTarget).entries()),
-        }),
-      });
-      let data = null;
-      try {
-        data = await response.json();
-      } catch {
-        data = null;
-      }
-
-      if (response.ok && data.success) {
-        setSuccessMessage(data.message || "");
-        setSuccess(true);
-      } else {
-        setError(
-          data?.message ||
-            "We couldn't send your request. Please try again or contact Summit Valor."
-        );
-      }
-    } catch {
-      setError(
-        "Our request service is temporarily unavailable. Please email us directly using the link below."
-      );
-    } finally {
-      setLoading(false);
-    }
+    const fields = Object.fromEntries(
+      new FormData(event.currentTarget).entries()
+    );
+    const mailto = createEmailDraftHref(
+      `Consultation request: ${consultation.name}`,
+      fields
+    );
+    setEmailDraft(mailto);
+    setSuccess(true);
+    window.location.href = mailto;
   };
 
   const inputClassName =
@@ -133,12 +104,19 @@ export default function ConsultationRequest() {
                 className="px-6 py-8 sm:px-10 sm:py-10"
               >
                 <h2 className="text-2xl font-semibold">
-                  Your consultation details are received
+                  Your email draft is ready
                 </h2>
                 <p className="mt-3 leading-7 text-gray-600">
-                  {successMessage ||
-                    "Choose an available appointment time below. Your selected consultation package has been sent to our team."}
+                  Your email app should open with your consultation details.
+                  Review the message and press Send before choosing an
+                  appointment. This website does not send it automatically.
                 </p>
+                <a
+                  href={emailDraft}
+                  className="mt-5 inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[#5B21B6] px-6 py-3 font-semibold text-white transition-colors hover:bg-[#4C1D95]"
+                >
+                  Open email draft
+                </a>
                 <div className="mt-6 overflow-hidden rounded-xl border border-gray-200 bg-white">
                   <iframe
                     src={bookingUrl}
@@ -309,40 +287,34 @@ export default function ConsultationRequest() {
                   No payment is collected through this form.
                 </p>
 
-                {error && (
+                <p className="rounded-lg border border-purple-100 bg-purple-50 px-4 py-3 text-sm leading-6 text-purple-950">
+                  Submitting opens your email app with these details. Review
+                  the message and press Send there.
+                </p>
+
+                {success && (
                   <div
-                    role="alert"
-                    className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+                    role="status"
+                    className="rounded-lg border border-purple-200 bg-purple-50 px-4 py-3 text-sm text-purple-900"
                   >
-                    <p>{error}</p>
+                    <p>
+                      If your email app did not open, use this link to open the
+                      prepared draft.
+                    </p>
                     <a
-                      href="mailto:hello@summitvalor.com.ng"
+                      href={emailDraft}
                       className="mt-2 inline-flex font-semibold underline"
                     >
-                      Email Summit Valor directly
+                      Open email draft
                     </a>
                   </div>
                 )}
 
                 <button
                   type="submit"
-                  disabled={loading}
-                  className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-[#5B21B6] px-6 py-3 font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#4C1D95] active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5B21B6] disabled:cursor-not-allowed disabled:opacity-70 motion-reduce:transform-none sm:w-auto"
+                  className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-[#5B21B6] px-6 py-3 font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#4C1D95] active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5B21B6] motion-reduce:transform-none sm:w-auto"
                 >
-                  {loading && (
-                    <motion.span
-                      animate={reduceMotion ? undefined : { rotate: 360 }}
-                      transition={{
-                        duration: 0.9,
-                        ease: "linear",
-                        repeat: Infinity,
-                      }}
-                      aria-hidden="true"
-                    >
-                      <FiLoader />
-                    </motion.span>
-                  )}
-                  {loading ? "Sending request..." : "Request Consultation"}
+                  Open Email App
                 </button>
               </form>
             )}
