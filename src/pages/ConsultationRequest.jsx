@@ -114,11 +114,11 @@ export default function ConsultationRequest() {
                 className="px-6 py-8 sm:px-10 sm:py-10"
               >
                 <h2 className="text-2xl font-semibold">
-                  Your consultation details are received
+                  Thank you — your consultation request is received
                 </h2>
                 <p className="mt-3 leading-7 text-gray-600">
-                  Your request has been sent to Summit Valor. Choose an
-                  available appointment time below.
+                  Your details have been sent to Summit Valor. Choose an
+                  available appointment time below to continue booking.
                 </p>
                 <div className="mt-6 overflow-hidden rounded-xl border border-gray-200 bg-white">
                   <iframe
