@@ -123,7 +123,7 @@ export default async function handler(req, res) {
     const resend = new Resend(process.env.RESEND_API_KEY);
     const from =
       process.env.RESEND_FROM_EMAIL ||
-      "Summit Valor <hello@summitvalor.com.ng>";
+      "Summit Valor <noreply@summitvalor.com.ng>";
     const to =
       process.env.RESEND_TO_EMAIL || "hello@summitvalor.com.ng";
     const html = Object.entries(fields)
@@ -138,7 +138,7 @@ export default async function handler(req, res) {
       )
       .join("");
 
-    let emailResult = await resend.emails.send({
+    const { error } = await resend.emails.send({
       from,
       to,
       replyTo: fields.email,
@@ -146,19 +146,6 @@ export default async function handler(req, res) {
       text,
       html,
     });
-
-    if (emailResult.error && process.env.RESEND_FROM_EMAIL) {
-      emailResult = await resend.emails.send({
-        from: "Summit Valor <onboarding@resend.dev>",
-        to,
-        replyTo: fields.email,
-        subject,
-        text,
-        html,
-      });
-    }
-
-    const { error } = emailResult;
 
     if (error) {
       console.error("Resend email delivery failed", error);
@@ -169,10 +156,7 @@ export default async function handler(req, res) {
       });
     }
 
-    return res.status(200).json({
-      success: true,
-      confirmationEmailSent: true,
-    });
+    return res.status(200).json({ success: true });
   } catch (error) {
     console.error("Resend email delivery failed", error);
     return res.status(500).json({

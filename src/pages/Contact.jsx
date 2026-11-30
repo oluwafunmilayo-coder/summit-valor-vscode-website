@@ -13,6 +13,9 @@ export default function Contact() {
   const [success, setSuccess] = useState(false);
   const [successMessage, setSuccessMessage] = useState("");
   const [error, setError] = useState("");
+  const [fallbackMailto, setFallbackMailto] = useState(
+    "mailto:hello@summitvalor.com.ng"
+  );
   const [searchParams] = useSearchParams();
   const consultationOption = searchParams.get("consultation");
   const consultation = Object.prototype.hasOwnProperty.call(
@@ -29,6 +32,17 @@ export default function Contact() {
 
     const form = e.currentTarget;
     const formData = new FormData(form);
+    const emailBody = Array.from(formData.entries())
+      .map(
+        ([field, value]) =>
+          `${String(field).replaceAll("_", " ")}:\n${String(value)}`
+      )
+      .join("\n\n");
+    setFallbackMailto(
+      `mailto:hello@summitvalor.com.ng?subject=${encodeURIComponent(
+        "Contact form submission"
+      )}&body=${encodeURIComponent(emailBody)}`
+    );
 
     try {
       const response = await fetch("/api/contact", {
@@ -309,7 +323,7 @@ export default function Contact() {
                 >
                   <p>{error}</p>
                   <a
-                    href="mailto:hello@summitvalor.com.ng"
+                    href={fallbackMailto}
                     className="mt-2 inline-flex font-semibold underline"
                   >
                     Email Summit Valor directly
