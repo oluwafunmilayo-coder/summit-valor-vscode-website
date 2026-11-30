@@ -3,7 +3,7 @@ export const reviews = [
     name: "Abraham Titilope",
     attribution: "TAO CREB & CO.",
     image: "/abraham-titilope.png",
-    rating: 5,
+    rating: 4,
     content:
       "Excellent consultation experience with Summit Valor Enterprises. The business assessment for TAO CREB & CO. was clear, professional, and practical. Highly recommended.",
   },

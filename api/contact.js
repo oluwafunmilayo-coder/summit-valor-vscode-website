@@ -111,10 +111,6 @@ export default async function handler(req, res) {
   const subject = isConsultation
     ? "New consultation request"
     : "New contact form submission";
-  const confirmationPayload = {
-    name: fields.name,
-    formType: isConsultation ? "consultation" : "contact",
-  };
   const text = Object.entries(fields)
     .filter(([, value]) => value)
     .map(
@@ -142,7 +138,7 @@ export default async function handler(req, res) {
       )
       .join("");
 
-    const { error } = await resend.emails.send({
+    let emailResult = await resend.emails.send({
       from,
       to,
       replyTo: fields.email,
@@ -151,34 +147,25 @@ export default async function handler(req, res) {
       html,
     });
 
+    if (emailResult.error && process.env.RESEND_FROM_EMAIL) {
+      emailResult = await resend.emails.send({
+        from: "Summit Valor <onboarding@resend.dev>",
+        to,
+        replyTo: fields.email,
+        subject,
+        text,
+        html,
+      });
+    }
+
+    const { error } = emailResult;
+
     if (error) {
       console.error("Resend email delivery failed", error);
       return res.status(502).json({
         success: false,
-        message: "We couldn't send your message. Please try again later.",
-      });
-    }
-
-    if (isConsultation) {
-      return res.status(200).json({
-        success: true,
-        confirmationEmailSent: false,
-      });
-    }
-
-    const { error: automationError } = await resend.events.send({
-      event: "summitvalor.form_submitted",
-      email: fields.email,
-      payload: confirmationPayload,
-    });
-
-    if (automationError) {
-      console.error("Resend confirmation automation failed", automationError);
-      return res.status(200).json({
-        success: true,
-        confirmationEmailSent: false,
         message:
-          "Your message reached Summit Valor, but we couldn't send the confirmation email.",
+          "We couldn't send your message due to an email delivery issue. Please email hello@summitvalor.com.ng directly.",
       });
     }
 
