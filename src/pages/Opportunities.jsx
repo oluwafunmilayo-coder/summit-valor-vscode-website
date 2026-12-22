@@ -356,7 +356,7 @@ function OpportunityCard({ item, index }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.45, delay: Math.min(index * 0.04, 0.2) }}
-      className="flex h-full flex-col rounded-3xl border border-gray-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-purple-200 hover:shadow-lg sm:p-8"
+      className="flex h-fit flex-col self-start rounded-3xl border border-gray-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-purple-200 hover:shadow-lg sm:p-8"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <span className="rounded-full bg-purple-100 px-3 py-1 text-xs font-semibold text-purple-800">
@@ -369,7 +369,7 @@ function OpportunityCard({ item, index }) {
       <h2 className="mt-5 text-xl font-bold leading-snug text-gray-900 sm:text-2xl">
         {item.title}
       </h2>
-      <p className="mt-4 flex-1 leading-7 text-gray-600">{item.description}</p>
+      <p className="mt-4 leading-7 text-gray-600">{item.description}</p>
       <div className="mt-6 space-y-4 border-t border-gray-100 pt-5 text-sm">
         <div className="flex items-start gap-3">
           <FiMapPin className="mt-1 shrink-0 text-purple-700" aria-hidden="true" />
@@ -444,6 +444,12 @@ export default function Opportunities() {
     selectedSector === "all"
       ? opportunities
       : opportunities.filter((item) => item.sectors.includes(selectedSector));
+  const filteredMonitoredOpportunities =
+    selectedSector === "all"
+      ? monitoredOpportunities
+      : monitoredOpportunities.filter((item) =>
+          item.sectors.includes(selectedSector),
+        );
 
   return (
     <>
@@ -540,6 +546,20 @@ export default function Opportunities() {
                 <OpportunityCard key={item.title} item={item} index={index} />
               ))}
             </div>
+            {filteredOpportunities.length === 0 && (
+              <div className="rounded-2xl border border-dashed border-gray-300 bg-white p-8 text-center">
+                <p className="font-semibold text-gray-900">
+                  No current opportunities match this sector.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setSelectedSector("all")}
+                  className="mt-4 inline-flex min-h-12 items-center justify-center rounded-xl border border-purple-700 px-5 py-3 font-semibold text-purple-800 transition hover:bg-purple-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-700"
+                >
+                  Show all opportunities
+                </button>
+              </div>
+            )}
 
             <p className="mt-8 rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm leading-6 text-amber-950">
               <strong>Important:</strong> Summit Valor shares these
@@ -567,10 +587,17 @@ export default function Opportunities() {
               </p>
             </div>
             <div className="grid gap-6 lg:grid-cols-2">
-              {monitoredOpportunities.map((item, index) => (
+              {filteredMonitoredOpportunities.map((item, index) => (
                 <OpportunityCard key={item.title} item={item} index={index} />
               ))}
             </div>
+            {filteredMonitoredOpportunities.length === 0 && (
+              <div className="rounded-2xl border border-dashed border-gray-300 bg-[#faf8f5] p-8 text-center">
+                <p className="font-semibold text-gray-900">
+                  No watchlist opportunities match {selectedSectorLabel}.
+                </p>
+              </div>
+            )}
           </div>
         </section>
 
