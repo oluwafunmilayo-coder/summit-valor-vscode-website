@@ -2,15 +2,8 @@ import { motion } from "framer-motion";
 import {
   FiArrowRight,
   FiBookOpen,
-  FiBriefcase,
-  FiClipboard,
-  FiDollarSign,
-  FiMessageCircle,
-  FiTarget,
-  FiTrendingUp,
   FiUsers,
   FiYoutube,
-  FiZap,
 } from "react-icons/fi";
 import Footer from "../components/Footer";
 import Navbar from "../components/Navbar";
@@ -18,57 +11,6 @@ import { Link } from "react-router-dom";
 
 const businessBuilderUrl = "https://nestuge.com/watihq9cu";
 const youtubeUrl = "https://youtube.com/@summitvalor";
-
-const learningTracks = [
-  {
-    icon: <FiBriefcase size={30} />,
-    title: "Business Fundamentals",
-    description:
-      "Understand the core principles behind building and running a business, from customers and value to business models and growth.",
-  },
-  {
-    icon: <FiClipboard size={30} />,
-    title: "Business Structuring",
-    description:
-      "Learn how to structure roles, responsibilities, processes, and the foundations that help a business operate with clarity.",
-  },
-  {
-    icon: <FiZap size={30} />,
-    title: "Operations",
-    description:
-      "Improve day-to-day execution through practical workflows, process design, documentation, and operating systems.",
-  },
-  {
-    icon: <FiTarget size={30} />,
-    title: "Business Strategy",
-    description:
-      "Set direction, choose priorities, and make informed decisions that connect your goals with practical action.",
-  },
-  {
-    icon: <FiBookOpen size={30} />,
-    title: "Leadership",
-    description:
-      "Build the leadership and people-management capabilities needed to guide teams and grow a business.",
-  },
-  {
-    icon: <FiDollarSign size={30} />,
-    title: "Financial Management",
-    description:
-      "Strengthen your understanding of budgeting, cash flow, financial records, and using financial information to make decisions.",
-  },
-  {
-    icon: <FiMessageCircle size={30} />,
-    title: "Masterclasses",
-    description:
-      "Take part in focused sessions that break down practical business topics with actionable insights from experienced practitioners.",
-  },
-  {
-    icon: <FiTrendingUp size={30} />,
-    title: "Business Experiments",
-    description:
-      "Test ideas, offers, and business assumptions through small, structured experiments and learn from the results.",
-  },
-];
 
 const principles = [
   "Start with real business challenges",
@@ -96,18 +38,15 @@ export default function Academy() {
               className="max-w-4xl"
             >
               <p className="font-semibold uppercase tracking-[0.35em] text-purple-300">
-                ENROLLMENT OPEN · COHORT STARTS JANUARY 31, 2027
+                SUMMIT VALOR VENTURELAB
               </p>
               <h1 className="mt-7 text-4xl font-bold leading-tight md:text-6xl">
-                The Business Builder: A 4-Week Implementation Programme by
-                Summit Valor VentureLab.
+                Practical learning for startups and growing businesses.
               </h1>
               <p className="mt-8 max-w-3xl text-xl leading-9 text-purple-100">
-                Move beyond having a business idea or scattered daily
-                operations. Over 4 structured weeks, work alongside Summit
-                Valor&apos;s consultants to build a validated business
-                foundation, repeatable systems, and a clear plan for funding
-                and growth.
+                Summit Valor VentureLab helps founders turn ambition into
+                strategic clarity, practical skills, and stronger operating
+                systems through guided programmes and online learning.
               </p>
               <div className="mt-12 flex flex-col gap-4 sm:flex-row">
                 <a
@@ -116,17 +55,15 @@ export default function Academy() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-3 rounded-xl bg-white px-8 py-4 font-semibold text-purple-700 transition hover:-translate-y-1 hover:bg-gray-100 hover:shadow-xl"
                 >
-                  Reserve Your Early-Bird Spot on Nestuge
+                  Reserve Your Place in The Business Builder
                   <FiArrowRight />
                 </a>
                 <a
-                  href={youtubeUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="#learning-options"
                   className="inline-flex items-center justify-center gap-3 rounded-xl border border-white/30 px-8 py-4 font-semibold transition hover:bg-white hover:text-purple-700"
                 >
-                  Visit Our YouTube
-                  <FiYoutube />
+                  Explore Learning Options
+                  <FiArrowRight />
                 </a>
               </div>
             </motion.div>
@@ -160,11 +97,16 @@ export default function Academy() {
             <div className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
               <div>
                 <p className="font-semibold uppercase tracking-[0.25em] text-purple-700">
-                  FEATURED COHORT PROGRAMME · LIMITED EARLY-BIRD SLOTS
+                  ENROLLMENT OPEN · COHORT STARTS JANUARY 31, 2027
                 </p>
                 <h2 className="mt-5 text-3xl font-bold leading-tight text-gray-900 sm:text-4xl">
-                  What You&apos;ll Walk Away With by February 28, 2027
+                  The Business Builder: A 4-Week Implementation Programme
                 </h2>
+                <p className="mt-4 leading-7 text-gray-600">
+                  Move beyond scattered daily operations. Work alongside Summit
+                  Valor consultants to build a validated business foundation,
+                  repeatable systems, and a clear plan for funding and growth.
+                </p>
                 <ul className="mt-8 space-y-5">
                   {[
                     [
@@ -239,7 +181,7 @@ export default function Academy() {
           </div>
         </section>
 
-        <section className="bg-[#faf8f5] py-24 sm:py-28">
+        <section id="learning-options" className="bg-[#faf8f5] py-24 sm:py-28">
           <div className="mx-auto max-w-7xl px-6">
             <motion.div
               initial={{ opacity: 0, y: 24 }}
@@ -249,46 +191,86 @@ export default function Academy() {
               className="mx-auto max-w-3xl text-center"
             >
               <p className="font-semibold uppercase tracking-[0.35em] text-purple-700">
-                PRACTICAL LEARNING
+                LEARN WITH VENTURELAB
               </p>
               <h2 className="mt-5 text-4xl font-bold text-gray-900 md:text-5xl">
-                What You Learn at VentureLab
+                Practical learning, built around your business
               </h2>
               <p className="mt-6 text-lg leading-8 text-gray-600">
-                Build practical business knowledge you can apply to real
-                decisions, day-to-day operations, and the next stage of growth.
+                Develop the clarity, capabilities, and systems to move your
+                business forward through live programmes and online learning.
               </p>
             </motion.div>
 
-            <div className="mt-16 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
-              {learningTracks.map((track, index) => (
-                <motion.article
-                  key={track.title}
-                  initial={{ opacity: 0, y: 28 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.45, delay: index * 0.08 }}
-                  whileHover={{ y: -8 }}
-                  className="rounded-3xl border border-gray-200 bg-white p-8 shadow-sm transition hover:border-purple-200 hover:shadow-xl"
+            <div className="mt-16 grid gap-8 md:grid-cols-2">
+              <motion.article
+                initial={{ opacity: 0, y: 28 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.45 }}
+                className="rounded-3xl border border-gray-200 bg-white p-8 shadow-sm sm:p-10"
+              >
+                <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-purple-100 text-purple-700">
+                  <FiUsers size={30} aria-hidden="true" />
+                </div>
+                <h3 className="mt-7 text-2xl font-bold text-gray-900">
+                  Live Cohort Training
+                </h3>
+                <p className="mt-4 leading-8 text-gray-600">
+                  Learn alongside other founders in a guided, hands-on
+                  programme. The Business Builder combines practical
+                  frameworks, live sessions, and implementation support to
+                  help you build a stronger business foundation.
+                </p>
+                <ul className="mt-6 space-y-3 text-gray-700">
+                  <li>Business strategy, positioning, and customer growth</li>
+                  <li>Operations, core workflows, and repeatable systems</li>
+                  <li>Financial clarity and funding-readiness planning</li>
+                </ul>
+                <a
+                  href={businessBuilderUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-8 inline-flex items-center gap-2 font-semibold text-purple-800 transition hover:text-purple-950"
                 >
-                  <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-purple-100 text-purple-700">
-                    {track.icon}
-                  </div>
-                  <h3 className="mt-7 text-2xl font-bold text-gray-900">
-                    {track.title}
-                  </h3>
-                  <p className="mt-4 leading-8 text-gray-600">
-                    {track.description}
-                  </p>
-                </motion.article>
-              ))}
+                  Explore The Business Builder <FiArrowRight aria-hidden="true" />
+                </a>
+              </motion.article>
+
+              <motion.article
+                initial={{ opacity: 0, y: 28 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.45, delay: 0.1 }}
+                className="rounded-3xl border border-gray-200 bg-white p-8 shadow-sm sm:p-10"
+              >
+                <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-purple-100 text-purple-700">
+                  <FiYoutube size={30} aria-hidden="true" />
+                </div>
+                <h3 className="mt-7 text-2xl font-bold text-gray-900">
+                  Online Learning &amp; Masterclasses
+                </h3>
+                <p className="mt-4 leading-8 text-gray-600">
+                  Explore practical business insights online and discover
+                  upcoming focused masterclasses designed to help founders
+                  make better decisions and strengthen day-to-day execution.
+                </p>
+                <ul className="mt-6 space-y-3 text-gray-700">
+                  <li>Business fundamentals and strategy</li>
+                  <li>Leadership, finance, and business operations</li>
+                  <li>Practical ideas to apply to your next stage of growth</li>
+                </ul>
+                <a
+                  href={youtubeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-8 inline-flex items-center gap-2 font-semibold text-purple-800 transition hover:text-purple-950"
+                >
+                  Explore Summit Valor on YouTube{" "}
+                  <FiArrowRight aria-hidden="true" />
+                </a>
+              </motion.article>
             </div>
-            <p className="mx-auto mt-8 max-w-3xl text-center text-sm leading-6 text-gray-500">
-              VentureLab learning includes business fundamentals, structuring,
-              operations, strategy, leadership, financial management,
-              masterclasses, and practical business experiments. Session
-              schedules will be shared as they are confirmed.
-            </p>
           </div>
         </section>
 

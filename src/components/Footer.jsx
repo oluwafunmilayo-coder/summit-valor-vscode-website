@@ -1,3 +1,4 @@
+import { FaXTwitter } from "react-icons/fa6";
 import { FiArrowRight, FiFacebook, FiInstagram, FiLinkedin } from "react-icons/fi";
 import { Link } from "react-router-dom";
 
@@ -6,6 +7,7 @@ const quickLinks = [
   { label: "Services", to: "/services" },
   { label: "About Summit Valor", to: "/about" },
   { label: "Client Reviews", to: "/reviews" },
+  { label: "Blog", to: "/blog" },
   { label: "Contact", to: "/contact" },
 ];
 
@@ -32,6 +34,11 @@ const socialLinks = [
     label: "Summit Valor on Facebook",
     href: "https://facebook.com/summitvalor",
     icon: FiFacebook,
+  },
+  {
+    label: "Summit Valor on X",
+    href: "https://x.com/Summit_valor",
+    icon: FaXTwitter,
   },
 ];
 
