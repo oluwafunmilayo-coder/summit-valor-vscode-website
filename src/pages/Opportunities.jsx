@@ -6,39 +6,26 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 
 const founderCommunityUrl = "https://t.me/+mXTyUmzyOrQ2ZjY0";
-const allSectors = ["food", "technology", "general"];
+const allSectors = [
+  "food",
+  "technology",
+  "climate",
+  "health",
+  "women-led",
+  "general",
+];
 
 const sectorOptions = [
   { value: "all", label: "All industries and sectors" },
   { value: "food", label: "Food, agribusiness and manufacturing" },
-  { value: "technology", label: "Technology" },
+  { value: "technology", label: "Technology and deep tech" },
+  { value: "climate", label: "Climate, clean energy and environment" },
+  { value: "health", label: "Health and food security" },
+  { value: "women-led", label: "Women-led businesses" },
   { value: "general", label: "Other / general business" },
 ];
 
 const opportunities = [
-  {
-    title: "Tony Elumelu Foundation Entrepreneurship Programme 2027",
-    sectors: allSectors,
-    category: "Entrepreneurship grant & training",
-    location: "Africa-wide",
-    deadline:
-      "TEF lists an annual application period of 1 January–1 March; confirm the 2027 call on TEFConnect.",
-    status: "Expected annual window — verify 2027 call",
-    statusType: "upcoming",
-    description:
-      "An annual programme supporting African entrepreneurs with training, mentorship and non-returnable seed capital for selected participants.",
-    eligibility:
-      "African citizens aged 18 or older, living in Africa, with a business idea or a business no more than five years old. Applicants must not have benefited from a previous TEF programme; confirm all current criteria in the call.",
-    benefit:
-      "Selected entrepreneurs may receive US$5,000 non-returnable seed capital, alongside training and mentorship. Funding is competitive and not guaranteed.",
-    url: "https://tefconnect.com/",
-    cta: "Check TEFConnect",
-    sourceUrl:
-      "https://www.tonyelumelufoundation.org/tef-entrepreneurship-programme",
-    sourceLabel: "Eligibility & annual dates (TEF)",
-    secondarySourceUrl: "https://www.tonyelumelufoundation.org/",
-    secondarySourceLabel: "Seed-capital information (TEF)",
-  },
   {
     title: "SMEDAN × Zoho Digital Business Credits",
     sectors: allSectors,
@@ -115,6 +102,199 @@ const opportunities = [
     sourceUrl: "https://www.agrofood-nigeria.com/",
     sourceLabel: "Official event site",
   },
+  {
+    title: "GETAccelerated Cohort 5: DeepTech for Impact",
+    sectors: ["technology", "climate", "health", "food"],
+    category: "Deep-tech accelerator & funding",
+    location: "Nigeria",
+    deadline: "17 January 2027",
+    status: "Closes 17 Jan 2027",
+    statusType: "upcoming",
+    description:
+      "A six-month accelerator for early-stage deep-tech ventures developing mission-driven, commercially viable businesses.",
+    eligibility:
+      "For Nigerian-founded or Nigeria-based ventures with a validated proof of concept, relevant technical expertise, and a credible route to market. Check the programme page for full requirements.",
+    benefit:
+      "Five selected ventures receive a ₦1 million non-equity bootcamp grant each. Two showcase awards of ₦30 million and ₦20 million form part of the ₦55 million pool; technical, commercial, and prototyping support is also listed.",
+    url: "https://youthempowermentnigeria.org/index.php/getaccelerated-55-million-startup-funding",
+    cta: "View programme details",
+    sourceUrl:
+      "https://youthempowermentnigeria.org/index.php/getaccelerated-55-million-startup-funding",
+    sourceLabel: "GETAccelerated programme listing",
+    secondarySourceUrl:
+      "https://dadani.buildwithori.com/opportunity/getaccelerated-cohort-5-deeptech-for-impact-mic-075",
+    secondarySourceLabel: "Eligibility cross-check (10 Dec 2026)",
+  },
+  {
+    title: "Qualcomm Make in Africa Startup Mentorship Program 2027",
+    sectors: ["technology"],
+    category: "Technology mentorship & support",
+    location: "Africa · Nigeria eligible",
+    deadline: "24 January 2027",
+    status: "Closes 24 Jan 2027",
+    statusType: "upcoming",
+    description:
+      "Qualcomm's equity-free programme supports early-stage African startups using advanced connectivity and processing technologies in end-to-end products.",
+    eligibility:
+      "For early-stage startups registered and operating in Africa, with solutions using areas such as AI, edge computing, IoT, or related advanced technologies. Review the official programme requirements.",
+    benefit:
+      "Includes expert mentorship, technical and business training, and hardware development platforms. Eligible participants may receive a USD $5,000 completion stipend; one startup may receive a Social Impact Fund grant. Patent filing incentives reimburse up to USD $5,000, subject to programme terms.",
+    url: "https://forms.cloud.microsoft/r/c8aRttMY52",
+    cta: "Apply through Qualcomm",
+    sourceUrl:
+      "https://www.qualcomm.com/company/locations/africa/qualcomm-make-in-africa",
+    sourceLabel: "Official programme details",
+  },
+  {
+    title: "Bayer Foundation Women Entrepreneurs Award 2027",
+    sectors: ["women-led", "health", "food"],
+    category: "Women-led venture award",
+    location: "Africa, Asia, Latin America & Middle East · Nigeria eligible",
+    deadline: "25 January 2027 · 23:59 CET",
+    status: "Closes 25 Jan 2027",
+    statusType: "upcoming",
+    description:
+      "An award and accelerator opportunity for women leaders building operating ventures in health or food security.",
+    eligibility:
+      "For women founders, co-founders, or senior decision-makers in eligible health or food-security ventures beyond the idea stage. Incorporation date, revenue limits, and entity requirements apply; review the full criteria before applying.",
+    benefit:
+      "The listing describes a €25,000 non-dilutive award and six months of tailored accelerator support. Confirm the full award terms with Bayer Foundation.",
+    url: "https://www.bayer-foundation.com/",
+    cta: "Review Bayer Foundation details",
+    sourceUrl: "https://www.bayer-foundation.com/",
+    sourceLabel: "Bayer Foundation",
+    secondarySourceUrl:
+      "https://dadani.buildwithori.com/opportunity/bayer-foundation-women-entrepreneurs-award-2027-mic-088",
+    secondarySourceLabel: "Eligibility cross-check (15 Dec 2026)",
+  },
+  {
+    title: "NiWE-MA: Nigerian Women in Enterprise – Expanding Market Access",
+    sectors: ["women-led", "general"],
+    category: "Free women-led business growth programme",
+    location:
+      "Nigeria · 2026 call lists Akwa Ibom, Anambra, Cross River, Delta, Enugu, Lagos, Kaduna, and Kano",
+    deadline:
+      "No current cohort deadline is published. Check the programme portal for intake availability.",
+    status: "Registration portal available — verify current intake",
+    statusType: "available",
+    description:
+      "A five-year business growth initiative for women aged 18–35, designed to strengthen enterprises through practical learning, business growth planning, advisory support, and market connections.",
+    eligibility:
+      "The 2026 call is for women aged 18–35 who own or co-own an operational nano or micro business in one of the eight listed states and have a valid NIN. Applicants must not have previously participated in the Transforming Nigerian Youths (TNY) programme. Eligibility is verified; account creation does not guarantee acceptance.",
+    benefit:
+      "The 2026 call describes free business training and mentorship. The programme site also lists practical exercises, growth plans, business advisory, digital and physical learning, and market connections. This is not a cash grant; confirm current intake and any participant costs before registering.",
+    url: "https://niwema.com/create-account",
+    cta: "Check NiWE-MA registration",
+    sourceUrl: "https://niwema.com/",
+    sourceLabel: "NiWE-MA official programme site",
+    secondarySourceUrl:
+      "https://msmeafricaonline.com/call-for-applications-niwe-ma-business-growth-programme-2026-for-nigerian-women-entrepreneursfree-business-trainingmentorship/",
+    secondarySourceLabel: "2026 call details & eligibility (MSME Africa)",
+  },
+  {
+    title: "develoPPP Ventures",
+    sectors: allSectors,
+    category: "Matching grant / growth funding",
+    location: "Nigeria and selected African markets",
+    deadline: "31 December 2026",
+    status: "Closes 31 Dec 2026",
+    statusType: "closing",
+    description:
+      "BMZ-backed catalytic funding for innovative startups with development impact that have moved beyond the formation stage and are ready to scale.",
+    eligibility:
+      "For eligible, privately owned, revenue-generating startups registered or planning to register in a participating country. A viable business plan and at least €100,000 in matching funds are required; check the official criteria.",
+    benefit:
+      "The current call offers €100,000 in non-dilutive capital through a matching-funds model, alongside technical assistance. Funds support local business expansion and are subject to programme terms.",
+    url: "https://www.developpp.de/en/application/ventures/",
+    cta: "Apply through develoPPP",
+    sourceUrl: "https://www.developpp.de/en/funding-programme/startups/",
+    sourceLabel: "Official programme & country details",
+  },
+  {
+    title: "Africa Youth Climate Fund",
+    sectors: ["climate"],
+    category: "Youth-led climate grant",
+    location: "Africa · Nigeria eligible",
+    deadline: "15 January 2027 · 21:59 Nigeria time",
+    status: "Closes 15 Jan 2027",
+    statusType: "upcoming",
+    description:
+      "A funding call for youth-led climate action by African groups, organisations, and green enterprises.",
+    eligibility:
+      "Youth-led climate groups or organisations based in an African country. Unregistered groups may need to apply through a registered fiscal sponsor; check the application guidance.",
+    benefit:
+      "The current listing describes grant options of USD $5,000, $10,000, or $20,000, with project support. Verify the budget rules and final eligibility with the programme before applying.",
+    url: "https://dadani.buildwithori.com/opportunity/africa-youth-climate-fund-funding-for-youth-led-climate-action-mic-086",
+    cta: "Review current opportunity listing",
+    sourceUrl:
+      "https://dadani.buildwithori.com/opportunity/africa-youth-climate-fund-funding-for-youth-led-climate-action-mic-086",
+    sourceLabel: "Opportunity listing (checked 15 Dec 2026)",
+  },
+  {
+    title: "16VC Founder Grants 2027",
+    sectors: allSectors,
+    category: "Early-stage founder grant",
+    location: "Worldwide · Nigeria eligible",
+    deadline: "4 January 2027 · May close earlier",
+    status: "Closes 4 Jan 2027",
+    statusType: "upcoming",
+    description:
+      "A grant opportunity for early-stage founders validating an idea, building a product, or winning their first customers.",
+    eligibility:
+      "Open to solo founders and founding teams worldwide. Review the application questions and any reporting requirements in the current listing.",
+    benefit:
+      "The listing describes equity-free, non-repayable grant tiers up to USD $10,000. Awards and availability are subject to the organiser's selection process.",
+    url: "https://dadani.buildwithori.com/opportunity/16vc-founder-grants-2027-mic-100",
+    cta: "Review listing & application guidance",
+    sourceUrl:
+      "https://dadani.buildwithori.com/opportunity/16vc-founder-grants-2027-mic-100",
+    sourceLabel: "Opportunity listing (checked 21 Dec 2026)",
+  },
+];
+
+const monitoredOpportunities = [
+  {
+    title: "Tony Elumelu Foundation Entrepreneurship Programme 2027",
+    sectors: allSectors,
+    category: "Entrepreneurship grant & training",
+    location: "Africa-wide",
+    deadline:
+      "TEF lists an annual application period of 1 January–1 March; confirm the 2027 call on TEFConnect.",
+    status: "Expected annual window — verify 2027 call",
+    statusType: "upcoming",
+    description:
+      "An annual programme supporting African entrepreneurs with training, mentorship, and non-returnable seed capital for selected participants.",
+    eligibility:
+      "African citizens aged 18 or older, living in Africa, with a business idea or a business no more than five years old. Applicants must not have benefited from a previous TEF programme; confirm all current criteria in the call.",
+    benefit:
+      "Selected entrepreneurs may receive US$5,000 non-returnable seed capital, alongside training and mentorship. Funding is competitive and not guaranteed.",
+    url: "https://tefconnect.com/",
+    cta: "Check TEFConnect for 2027 updates",
+    sourceUrl:
+      "https://www.tonyelumelufoundation.org/tef-entrepreneurship-programme",
+    sourceLabel: "Eligibility & annual dates (TEF)",
+    secondarySourceUrl: "https://www.tonyelumelufoundation.org/",
+    secondarySourceLabel: "Seed-capital information (TEF)",
+  },
+  {
+    title: "RFLD Africa Grant Portfolio",
+    sectors: allSectors,
+    category: "Funding & development support",
+    location: "Africa",
+    deadline: "No active call or deadline verified as of 22 December 2026.",
+    status: "Monitor — not confirmed open",
+    statusType: "upcoming",
+    description:
+      "RFLD describes a portfolio of funding and support for eligible African organisations and initiatives. Its website could not be reached during this review, so no current call has been verified.",
+    eligibility:
+      "Eligibility will depend on the specific call. Confirm the organiser's criteria and application status before preparing an application.",
+    benefit:
+      "No funding amount or benefit is confirmed for an active call at this time.",
+    url: null,
+    cta: "Official website could not be reached",
+    sourceUrl: null,
+    sourceLabel: null,
+  },
 ];
 
 function OpportunityCard({ item, index }) {
@@ -123,7 +303,9 @@ function OpportunityCard({ item, index }) {
       ? "bg-emerald-50 text-emerald-700"
       : item.statusType === "upcoming"
         ? "bg-amber-50 text-amber-800"
-        : "bg-purple-50 text-purple-800";
+        : item.statusType === "closing"
+          ? "bg-red-50 text-red-800"
+          : "bg-purple-50 text-purple-800";
 
   return (
     <motion.article
@@ -165,39 +347,47 @@ function OpportunityCard({ item, index }) {
           <p className="mt-1 leading-6 text-gray-600">{item.benefit}</p>
         </div>
       </div>
-      <a
-        href={item.url}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="mt-7 inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#5B21B6] px-5 py-3 font-semibold text-white transition hover:bg-[#4C1D95] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5B21B6]"
-      >
-        {item.cta}
-        <FiArrowUpRight aria-hidden="true" />
-      </a>
-      <p className="mt-3 text-sm text-gray-600">
-        Source:{" "}
+      {item.url ? (
         <a
-          href={item.sourceUrl}
+          href={item.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="font-semibold text-purple-700 underline"
+          className="mt-7 inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#5B21B6] px-5 py-3 font-semibold text-white transition hover:bg-[#4C1D95] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5B21B6]"
         >
-          {item.sourceLabel}
+          {item.cta}
+          <FiArrowUpRight aria-hidden="true" />
         </a>
-        {item.secondarySourceUrl && (
-          <>
-            {" · "}
-            <a
-              href={item.secondarySourceUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-purple-700 underline"
-            >
-              {item.secondarySourceLabel}
-            </a>
-          </>
-        )}
-      </p>
+      ) : (
+        <p className="mt-7 rounded-xl bg-gray-100 px-5 py-3 text-center text-sm font-semibold text-gray-600">
+          {item.cta}
+        </p>
+      )}
+      {item.sourceUrl && (
+        <p className="mt-3 text-sm text-gray-600">
+          Source:{" "}
+          <a
+            href={item.sourceUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-purple-700 underline"
+          >
+            {item.sourceLabel}
+          </a>
+          {item.secondarySourceUrl && (
+            <>
+              {" · "}
+              <a
+                href={item.secondarySourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-purple-700 underline"
+              >
+                {item.secondarySourceLabel}
+              </a>
+            </>
+          )}
+        </p>
+      )}
     </motion.article>
   );
 }
@@ -220,16 +410,18 @@ export default function Opportunities() {
           <div className="absolute -right-40 top-0 h-[460px] w-[460px] rounded-full bg-purple-600/20 blur-[160px]" />
           <div className="relative mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
             <p className="text-sm font-semibold uppercase tracking-[0.25em] text-purple-300">
-              SUMMIT VALOR OPPORTUNITIES BOARD
+              2027 BUSINESS OPPORTUNITIES · CURATED BY SUMMIT VALOR ENTERPRISES
             </p>
             <h1 className="mt-5 max-w-4xl text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl">
-              Find your next opportunity. Take your next step.
+              Discover your next growth opportunity.
             </h1>
             <p className="mt-6 max-w-3xl text-lg leading-8 text-purple-100 sm:text-xl">
-              A curated list of verified funding, business support and founder
-              opportunities for Nigerian and African entrepreneurs. Check the
-              official source for current eligibility, deadlines, costs and
-              availability before applying.
+              Discover grants, startup funding, accelerators, business
+              competitions, fellowships, and development programmes for
+              entrepreneurs in Nigeria, across Africa, and worldwide. Where
+              available, listings link to organiser sources; verify current
+              eligibility, deadlines, costs, and availability before
+              applying.
             </p>
             <p className="mt-5 text-sm text-purple-200">
               Researched and refreshed 22 December 2026. Expired 2026 calls have
@@ -258,7 +450,7 @@ export default function Opportunities() {
             <div className="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
               <div>
                 <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#5B21B6]">
-                  Founder funding &amp; support
+                  Current &amp; upcoming opportunities
                 </p>
                 <h2 className="mt-3 text-3xl font-bold text-gray-900 sm:text-4xl">
                   Opportunities to explore
@@ -302,6 +494,37 @@ export default function Opportunities() {
 
             <div className="grid gap-6 lg:grid-cols-2">
               {filteredOpportunities.map((item, index) => (
+                <OpportunityCard key={item.title} item={item} index={index} />
+              ))}
+            </div>
+
+            <p className="mt-8 rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm leading-6 text-amber-950">
+              <strong>Important:</strong> Summit Valor shares these
+              opportunities for informational purposes. Funding amounts,
+              eligibility requirements, and deadlines are set by the respective
+              organisers and may change. Verify details through the organiser
+              before applying. Summit Valor does not guarantee funding,
+              selection, or acceptance.
+            </p>
+          </div>
+        </section>
+
+        <section className="bg-white py-16 sm:py-20">
+          <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
+            <div className="mb-9">
+              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#5B21B6]">
+                WATCHLIST
+              </p>
+              <h2 className="mt-3 text-3xl font-bold text-gray-900 sm:text-4xl">
+                Opportunities to monitor
+              </h2>
+              <p className="mt-4 max-w-2xl leading-7 text-gray-600">
+                These programmes may be worth checking, but an active
+                application window has not been confirmed.
+              </p>
+            </div>
+            <div className="grid gap-6 lg:grid-cols-2">
+              {monitoredOpportunities.map((item, index) => (
                 <OpportunityCard key={item.title} item={item} index={index} />
               ))}
             </div>

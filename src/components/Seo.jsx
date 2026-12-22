@@ -50,9 +50,9 @@ const pageMeta = {
     "The Founder Room | Summit Valor",
     "Join Summit Valor's curated founder community and monthly roundtable for startup founders and SME leaders to share operating challenges, connect, and find opportunities.",
   ],
-  "/opportunities": [
+  "/opportunityboard": [
     "Business Opportunities for Founders | Summit Valor",
-    "Explore verified founder funding and business support in Nigeria, including TEF, SMEDAN-Zoho credits, and Bank of Industry financing, with official sources and eligibility notes.",
+    "Explore 2027 grants, accelerators, mentorship, startup funding and business support for Nigerian and African founders, with deadlines, eligibility notes and organiser links.",
   ],
   "/contact": [
     "Contact Summit Valor | Start with a Business Consultation",

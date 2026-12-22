@@ -15,7 +15,7 @@ const ecosystemLinks = [
   { label: "VentureLab", to: "/venturelab" },
   { label: "VentureLab Events & Training Calendar", to: "/events" },
   { label: "The Founder Room", to: "/founder-room" },
-  { label: "Opportunities Board", to: "/opportunities" },
+  { label: "Opportunities Board", to: "/opportunityboard" },
   { label: "Valor Talent", to: "/valor-talent" },
   { label: "SOP Templates", to: "/blog/sop-starter-kit" },
 ];

@@ -60,7 +60,11 @@ function App() {
             path="/community"
             element={<Navigate to="/founder-room" replace />}
           />
-          <Route path="/opportunities" element={<Opportunities />} />
+          <Route path="/opportunityboard" element={<Opportunities />} />
+          <Route
+            path="/opportunities"
+            element={<Navigate to="/opportunityboard" replace />}
+          />
           <Route path="/partnerships" element={<Partnerships />} />
           <Route path="/events" element={<Events />} />
           <Route path="/about" element={<About />} />

@@ -155,7 +155,7 @@ export default function About() {
                 Explore The Founder Room
               </Link>
               <Link
-                to="/opportunities"
+                to="/opportunityboard"
                 className="inline-flex min-h-11 items-center justify-center rounded-lg border border-white/30 px-5 py-3 text-center font-semibold text-white transition hover:bg-white/10"
               >
                 Browse Opportunities

@@ -375,7 +375,7 @@ export default function Home() {
                 Join The Founder Room <FiArrowRight aria-hidden="true" />
               </Link>
               <Link
-                to="/opportunities"
+                to="/opportunityboard"
                 className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-purple-200 bg-white px-5 py-3 text-center font-semibold text-[#5B21B6] transition hover:bg-purple-100"
               >
                 Browse Opportunities

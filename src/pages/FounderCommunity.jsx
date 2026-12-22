@@ -60,7 +60,7 @@ export default function FounderCommunity() {
                 Join The Founder Room <FiArrowRight aria-hidden="true" />
               </a>
               <Link
-                to="/opportunities"
+                to="/opportunityboard"
                 className="inline-flex min-h-12 w-full items-center justify-center rounded-lg border border-white/35 px-6 py-3 text-center font-semibold text-white transition hover:bg-white/10 sm:w-auto"
               >
                 Browse Opportunities
@@ -124,7 +124,7 @@ export default function FounderCommunity() {
             </div>
             <div className="flex w-full flex-col gap-3 sm:flex-row lg:w-auto lg:flex-col">
               <Link
-                to="/opportunities"
+                to="/opportunityboard"
                 className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[#5B21B6] px-5 py-3 text-center font-semibold text-white transition hover:bg-[#4C1D95]"
               >
                 Explore Opportunities <FiArrowRight aria-hidden="true" />
