@@ -300,6 +300,26 @@ const monitoredOpportunities = [
     secondarySourceLabel: "Seed-capital information (TEF)",
   },
   {
+    title: "Africa's Business Heroes — 2027 watchlist",
+    sectors: allSectors,
+    category: "Pan-African business competition",
+    location: "Africa-wide",
+    deadline:
+      "The 2027 application window has not been confirmed. Check the official site for announcements.",
+    status: "Monitor — 2027 call not confirmed",
+    statusType: "upcoming",
+    description:
+      "A pan-African initiative that spotlights entrepreneurs and their businesses. Check the organiser's site for an announcement of the next cycle.",
+    eligibility:
+      "The 2027 application guide is not available yet. Confirm country, business-stage, ownership, and registration requirements with the organisers when the call opens.",
+    benefit:
+      "No 2027 award terms, funding amounts, or participant benefits have been confirmed.",
+    url: "https://africabusinessheroes.org/",
+    cta: "Check official competition updates",
+    sourceUrl: "https://africabusinessheroes.org/",
+    sourceLabel: "Africa's Business Heroes official site",
+  },
+  {
     title: "RFLD Africa Grant Portfolio",
     sectors: allSectors,
     category: "Funding & development support",
