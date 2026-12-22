@@ -6,6 +6,7 @@ const quickLinks = [
   { label: "Services", to: "/services" },
   { label: "About Summit Valor", to: "/about" },
   { label: "Client Reviews", to: "/reviews" },
+  { label: "Contact", to: "/contact" },
 ];
 
 const ecosystemLinks = [

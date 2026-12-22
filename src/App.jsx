@@ -7,6 +7,7 @@ import FounderCommunity from "./pages/FounderCommunity";
 import Opportunities from "./pages/Opportunities";
 import Partnerships from "./pages/Partnerships";
 import ConsultationRequest from "./pages/ConsultationRequest";
+import Contact from "./pages/Contact";
 import About from "./pages/About";
 import Industries from "./pages/Industries";
 import Services from "./pages/Services";
@@ -77,10 +78,7 @@ function App() {
           <Route path="/blog/sop-starter-kit" element={<SOPStarterKit />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
           <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
-          <Route
-            path="/contact"
-            element={<Navigate to="/consultation-request/standard" replace />}
-          />
+          <Route path="/contact" element={<Contact />} />
           <Route
             path="/consultation-request/:packageId"
             element={<ConsultationRequest />}

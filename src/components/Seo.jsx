@@ -54,6 +54,10 @@ const pageMeta = {
     "Business Opportunities for Founders | Summit Valor",
     "Explore verified founder funding and business support in Nigeria, including TEF, SMEDAN-Zoho credits, and Bank of Industry financing, with official sources and eligibility notes.",
   ],
+  "/contact": [
+    "Contact Summit Valor | Start with a Business Consultation",
+    "Tell Summit Valor about your startup or growing business. Explore strategy consultations and operations diagnostics, or send an inquiry about systems, funding readiness, and execution support.",
+  ],
   "/partnerships": [
     "Partnerships & Collaborators | Summit Valor",
     "Explore strategic, corporate, government, NGO, educational, programme and ecosystem partnership opportunities with Summit Valor.",
