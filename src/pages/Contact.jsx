@@ -19,6 +19,39 @@ const inquiryServices = [
   "Other",
 ];
 
+const faqs = [
+  {
+    question: "Who does Summit Valor work with?",
+    answer:
+      "We work with startup founders and growing businesses (SMEs) looking for clearer strategy, stronger operations, funding readiness, or practical implementation support.",
+  },
+  {
+    question: "Do I need to be actively raising funding to work with you?",
+    answer:
+      "No. Funding readiness is one part of our work. We also help founders clarify strategy, document workflows, build operating systems, and prepare their businesses to scale.",
+  },
+  {
+    question: "Which consultation should I choose?",
+    answer:
+      "The 60-Minute Strategy & Clarity Consultation (₦35,000) is for early-stage founders who need direction on a specific challenge. The 2-Hour Operations & Funding-Readiness Diagnostic (₦60,000) is a deeper review for businesses preparing to scale, hire, or pursue funding.",
+  },
+  {
+    question: "Does sending the contact form book an appointment?",
+    answer:
+      "No. The contact form sends an inquiry only. To book, choose a consultation, submit its request form, and select an available time through the booking calendar. The request form does not collect payment.",
+  },
+  {
+    question: "Can the diagnostic fee be credited toward another package?",
+    answer:
+      "Yes. The ₦60,000 diagnostic fee is credited in full toward any Step 2 package booked within 14 days.",
+  },
+  {
+    question: "How soon will I hear back?",
+    answer:
+      "We typically respond to contact inquiries within 1–2 business days. For a consultation, use the direct booking links on this page to continue to the calendar.",
+  },
+];
+
 export default function Contact() {
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
@@ -478,6 +511,40 @@ export default function Contact() {
                     {step.description}
                   </p>
                 </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-[#faf8f5] py-16 sm:py-20">
+          <div className="mx-auto max-w-4xl px-6 sm:px-8">
+            <div className="text-center">
+              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#5B21B6]">
+                FREQUENTLY ASKED QUESTIONS
+              </p>
+              <h2 className="mt-4 text-3xl font-bold text-gray-900 sm:text-4xl">
+                Before you get in touch
+              </h2>
+            </div>
+            <div className="mt-9 space-y-3">
+              {faqs.map((faq) => (
+                <details
+                  key={faq.question}
+                  className="group rounded-2xl border border-gray-200 bg-white px-5 py-4 shadow-sm sm:px-6"
+                >
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-gray-900 marker:hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#5B21B6] [&::-webkit-details-marker]:hidden">
+                    {faq.question}
+                    <span
+                      aria-hidden="true"
+                      className="shrink-0 text-xl text-[#5B21B6] transition-transform group-open:rotate-45"
+                    >
+                      +
+                    </span>
+                  </summary>
+                  <p className="mt-4 max-w-3xl leading-7 text-gray-600">
+                    {faq.answer}
+                  </p>
+                </details>
               ))}
             </div>
           </div>
