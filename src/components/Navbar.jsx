@@ -9,6 +9,7 @@ const navigationLinks = [
 ];
 
 const resources = [
+  { label: "VentureLab", to: "/academy" },
   { label: "The Founder Room", to: "/founder-room" },
   { label: "Opportunities Board", to: "/opportunities" },
   { label: "Valor Talent", to: "/valor-talent" },

@@ -130,6 +130,59 @@ export default function Home() {
           </div>
         </section>
 
+        <section className="bg-white py-10 sm:py-14">
+          <div className="mx-auto grid max-w-7xl items-center gap-8 rounded-3xl border border-purple-100 bg-[#F8F6FC] px-6 py-7 sm:px-8 sm:py-9 lg:grid-cols-[1fr_auto] lg:px-10">
+            <div>
+              <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#5B21B6]">
+                Summit Valor VentureLab · Cohort 01
+              </p>
+              <h2 className="mt-3 text-3xl font-semibold leading-tight tracking-tight text-[#24212B] sm:text-4xl">
+                The Business Builder
+              </h2>
+              <p className="mt-4 max-w-2xl leading-7 text-slate-600">
+                A four-week implementation programme helping founders build a
+                validated business foundation, structured operations, and a
+                clear plan for funding and growth.
+              </p>
+              <p className="mt-3 font-semibold text-[#24212B]">
+                January 31 – February 28, 2027 · Early bird ₦75,000 · Regular
+                ₦100,000
+              </p>
+              <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+                <Link
+                  to="/academy"
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[#5B21B6] px-5 py-3 text-center font-semibold text-white transition hover:bg-[#4C1D95]"
+                >
+                  Explore VentureLab <FiArrowRight aria-hidden="true" />
+                </Link>
+                <a
+                  href="https://nestuge.com/watihq9cu"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-purple-200 bg-white px-5 py-3 text-center font-semibold text-[#5B21B6] transition hover:bg-purple-100"
+                >
+                  Reserve an Early-Bird Spot
+                  <FiArrowRight aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+            <Link
+              to="/academy"
+              aria-label="View the VentureLab Business Builder Cohort 01 programme"
+              className="mx-auto block w-full max-w-[180px] overflow-hidden rounded-2xl border border-purple-100 bg-white shadow-lg transition hover:-translate-y-1 hover:shadow-xl lg:mx-0"
+            >
+              <img
+                src="/venturelab-business-builder-cohort-01.png"
+                alt="VentureLab Cohort 01 poster for The Business Builder"
+                width="640"
+                height="800"
+                loading="lazy"
+                className="h-auto w-full"
+              />
+            </Link>
+          </div>
+        </section>
+
         <section className="bg-[#F8F6FC] py-16 sm:py-20 lg:py-24">
           <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
             <div className="max-w-3xl">
