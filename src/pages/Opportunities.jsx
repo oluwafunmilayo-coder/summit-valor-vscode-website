@@ -254,6 +254,29 @@ const opportunities = [
 
 const monitoredOpportunities = [
   {
+    title: "SheAscends Growth Capital Fund 2027 · Funke Jones Foundation",
+    sectors: ["women-led", "general"],
+    category: "Women-led growth capital & accelerator",
+    location: "Nigeria · women entrepreneurs",
+    deadline:
+      "Applications announced to open in January 2027; exact opening day and closing date are not yet confirmed.",
+    status: "Expected January 2027 — monitor for application details",
+    statusType: "upcoming",
+    description:
+      "The Funke Jones Foundation says its SheAscends Growth Capital Fund is returning in 2027. The programme supports growth-stage women entrepreneurs through mentorship, business learning, community, and pathways to growth capital.",
+    eligibility:
+      "The Foundation has not yet published 2027 eligibility or selection criteria. Check its official updates before applying; do not assume earlier cohort requirements will carry forward.",
+    benefit:
+      "The Foundation website currently cites a ₦100 million growth-capital commitment and a target of 100 women-led businesses. Confirm whether those figures apply to the 2027 cycle; no individual award amount is confirmed, and funding is not guaranteed.",
+    url: "https://funkejonesfoundation.org/programmes#sheascends",
+    cta: "View Foundation programme updates",
+    sourceUrl: "https://funkejonesfoundation.org/programmes#sheascends",
+    sourceLabel: "Funke Jones Foundation programme page",
+    secondarySourceUrl:
+      "https://www.instagram.com/funkejones_foundation/p/Dg0W8SqSMYN/",
+    secondarySourceLabel: "Official January 2027 announcement",
+  },
+  {
     title: "Tony Elumelu Foundation Entrepreneurship Programme 2027",
     sectors: allSectors,
     category: "Entrepreneurship grant & training",
