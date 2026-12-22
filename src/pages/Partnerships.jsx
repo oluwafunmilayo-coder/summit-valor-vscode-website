@@ -174,7 +174,7 @@ export default function Partnerships() {
                 Become a Strategic Partner <FiArrowRight aria-hidden="true" />
               </a>
               <Link
-                to="/contact"
+                to="/consultation-request/standard"
                 className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-gray-300 px-6 py-3 font-semibold text-[#24212B] transition-colors hover:border-[#7651C9] hover:text-[#7651C9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7651C9]"
               >
                 Contact Summit Valor

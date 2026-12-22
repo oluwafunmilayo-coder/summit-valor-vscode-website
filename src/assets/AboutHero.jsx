@@ -38,7 +38,7 @@ export default function AboutHero() {
             <div className="mt-12 flex flex-col justify-center gap-5 sm:flex-row">
 
               <Link
-                to="/contact"
+                to="/consultation-request/standard"
                 className="rounded-xl bg-purple-700 px-8 py-4 font-semibold text-white transition hover:-translate-y-1 hover:bg-purple-800 hover:shadow-xl"
               >
                 Book an Assessment

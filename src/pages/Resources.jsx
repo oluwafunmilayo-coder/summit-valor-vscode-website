@@ -231,7 +231,7 @@ export default function Resources() {
                     <FiDownload aria-hidden="true" />
                   </a>
                   <Link
-                    to="/contact"
+                    to="/consultation-request/standard"
                     className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-gray-300 px-5 py-3 font-semibold text-[#1F1F23] transition hover:-translate-y-0.5 hover:border-[#5B21B6] hover:text-[#5B21B6] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5B21B6]"
                   >
                     Book a Blueprint
@@ -429,7 +429,7 @@ export default function Resources() {
                 <FiArrowRight aria-hidden="true" />
               </Link>
               <Link
-                to="/contact"
+                to="/consultation-request/standard"
                 className="inline-flex min-h-12 items-center justify-center rounded-lg border border-white/35 px-5 py-3 font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 Contact Summit Valor

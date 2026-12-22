@@ -105,7 +105,7 @@ export default function Services() {
             workflows and operational challenges.
           </p>
           <Link
-            to="/contact"
+            to="/consultation-request/in-depth"
             className="mt-10 inline-flex items-center rounded-xl bg-white px-8 py-4 font-semibold text-purple-700 transition hover:scale-105"
           >
             Book an Assessment

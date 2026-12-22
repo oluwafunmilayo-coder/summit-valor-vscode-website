@@ -41,7 +41,7 @@ export default function Industries() {
               </p>
               <div className="mt-12 flex flex-col gap-4 sm:flex-row">
                 <Link
-                  to="/contact"
+                  to="/consultation-request/in-depth"
                   className="inline-flex items-center justify-center rounded-xl bg-white px-8 py-4 font-semibold text-purple-700 transition hover:-translate-y-1 hover:bg-gray-100 hover:shadow-xl"
                 >
                   Book an Assessment
@@ -152,7 +152,7 @@ export default function Industries() {
               make your business easier to lead and stronger to scale.
             </p>
             <Link
-              to="/contact"
+              to="/consultation-request/in-depth"
               className="mt-11 inline-flex items-center justify-center gap-3 rounded-xl bg-white px-8 py-4 font-semibold text-purple-700 transition hover:-translate-y-1 hover:bg-gray-100 hover:shadow-xl"
             >
               Book an Assessment

@@ -87,7 +87,7 @@ export default function Hero() {
               <FiArrowRight aria-hidden="true" />
             </Link>
             <Link
-              to="/services#consultation-options"
+              to="/consultation-request/standard"
               className="inline-flex min-h-12 items-center justify-center rounded-lg border border-gray-300 bg-white px-6 py-3 font-semibold text-[#24212B] transition duration-200 hover:-translate-y-0.5 hover:border-[#7651C9] hover:text-[#7651C9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7651C9]"
             >
               Book a Consultation

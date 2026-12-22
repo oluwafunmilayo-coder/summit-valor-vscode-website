@@ -30,7 +30,7 @@ export default function FinalCTA() {
 
           <div className="mt-14 flex flex-col justify-center gap-5 sm:flex-row">
             <Link
-              to="/contact"
+              to="/consultation-request/standard"
               className="rounded-xl bg-white px-9 py-4 font-semibold text-purple-700 transition hover:-translate-y-1 hover:shadow-xl"
             >
               Contact Us

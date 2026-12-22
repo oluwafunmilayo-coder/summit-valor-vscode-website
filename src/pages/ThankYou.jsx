@@ -56,7 +56,7 @@ export default function ThankYou() {
 
             {/* Updated link to /contact */}
             <a
-              href="/contact"
+              href="/consultation-request/standard"
               className="inline-flex items-center justify-center rounded-xl border border-purple-700 px-7 py-4 font-semibold text-purple-700 transition hover:bg-purple-700 hover:text-white"
             >
               Book an Assessment

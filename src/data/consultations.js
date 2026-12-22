@@ -1,28 +1,27 @@
 export const consultationOptions = {
   standard: {
-    name: "Standard Business Consultation",
+    name: "60-Minute Strategy & Clarity Consultation",
     fee: "₦35,000",
     duration: "60 minutes",
-    suitableFor:
-      "Aspiring entrepreneurs, idea-stage founders, startups, and growing businesses.",
+    suitableFor: "Early-stage startups seeking immediate direction.",
     includes: [
-      "Discuss your business idea or existing business",
-      "Understand your challenges and objectives",
-      "Professional guidance on immediate business concerns",
-      "Strategic recommendations and suggested next steps",
+      "Clarify your business idea, model, or immediate priorities",
+      "Discuss the challenges and decisions facing your business",
+      "Receive practical strategic guidance",
+      "Leave with clear, prioritized next steps",
     ],
   },
   "in-depth": {
-    name: "In-Depth Strategy Consultation",
+    name: "2-Hour Operations & Funding-Readiness Diagnostic",
     fee: "₦60,000",
-    duration: "Up to 2 hours",
+    duration: "2 hours",
     suitableFor:
-      "Founders and business owners seeking deeper strategic guidance at any business stage.",
+      "Growing businesses and startups preparing to scale, onboard hires, or apply for funding.",
     includes: [
-      "More extensive discussion of business challenges",
-      "Deeper strategic analysis and direction",
-      "Explore business models, operations, growth, or restructuring",
-      "Prioritized recommendations and action points",
+      "Deep-dive review of operations and business structure",
+      "Funding-readiness gap assessment",
+      "Written Operational & Readiness Scorecard",
+      "Step-by-step roadmap with prioritized actions",
     ],
   },
 };

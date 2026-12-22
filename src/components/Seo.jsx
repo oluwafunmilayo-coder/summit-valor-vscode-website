@@ -3,16 +3,16 @@ import { useLocation } from "react-router-dom";
 
 const pageMeta = {
   "/": [
-    "Summit Valor | The Record Label for Businesses",
-    "Summit Valor, the Record Label for Businesses, helps entrepreneurs and growing businesses through business consulting, VentureLab business education, founder connections, and Valor Talent team support.",
+    "The Record Label for Startups & Growing Businesses | Summit Valor",
+    "Summit Valor is the record label for startups and growing businesses, building strategic clarity, scalable systems, investor-grade pitch decks and business plans, SOPs, funding readiness, and execution talent.",
   ],
   "/about": [
-    "About Summit Valor | Business Consulting & Entrepreneurial Development",
-    "Learn about Summit Valor's business consulting, Founder Community, and Summit Valor VentureLab, which teaches business fundamentals, structure, operations, strategy, leadership, and financial management.",
+    "About Summit Valor | Practical Business Consulting",
+    "Summit Valor bridges founder ambition and investor-ready execution through consulting, practical systems, The Founder Room, and curated funding opportunities.",
   ],
   "/services": [
     "Business Consulting Services | Summit Valor",
-    "Explore consulting for business strategy, venture development, operations, systems, and execution—part of Summit Valor's wider ecosystem of founder support and entrepreneurial learning.",
+    "Build structure and funding readiness with investor-grade pitch decks, business plans, SOPs, startup sprints, business restructuring, Valor Talent, and advisory.",
   ],
   "/services/business-idea-assessment": [
     "Business Idea Assessment | Summit Valor",
@@ -32,7 +32,7 @@ const pageMeta = {
   ],
   "/reviews": [
     "Client Reviews | Summit Valor",
-    "Read genuine Summit Valor client reviews and learn how to get in touch about business consulting and entrepreneurial development.",
+    "Read Summit Valor client testimonials, see the 4.8-star Google rating, and verify reviews on Google.",
   ],
   "/valor-talent": [
     "Valor Talent | The Right People. The Right Team. The Right Growth.",
@@ -43,12 +43,16 @@ const pageMeta = {
     "Explore how Summit Valor adapts business strategy, systems, and operational support to technology, health, professional services, real estate, e-commerce, and more.",
   ],
   "/community": [
-    "Summit Valor Founder Community | Connect and Grow",
-    "Connect with founders, exchange knowledge, build accountability, and navigate the realities of entrepreneurship together in the Summit Valor Founder Community.",
+    "The Founder Room | Summit Valor",
+    "Join Summit Valor's curated founder community for monthly roundtables, peer connections, and funding opportunities.",
+  ],
+  "/founder-room": [
+    "The Founder Room | Summit Valor",
+    "Join Summit Valor's curated founder community and monthly roundtable for startup founders and SME leaders to share operating challenges, connect, and find opportunities.",
   ],
   "/opportunities": [
     "Business Opportunities for Founders | Summit Valor",
-    "Explore business opportunities, funding calls, pitch competitions, accelerators, founder events, eligibility details, deadlines, and official application links.",
+    "Explore verified founder funding and business support in Nigeria, including TEF, SMEDAN-Zoho credits, and Bank of Industry financing, with official sources and eligibility notes.",
   ],
   "/partnerships": [
     "Partnerships & Collaborators | Summit Valor",
@@ -79,12 +83,16 @@ const pageMeta = {
     "Download ready-to-use SOP templates and build repeatable processes for client onboarding, quality control, and team handoffs.",
   ],
   "/academy": [
-    "Summit Valor VentureLab | Practical Business Education",
-    "Summit Valor VentureLab teaches business owners business fundamentals, structuring, operations, strategy, leadership, financial management, masterclasses, and business experiments.",
+    "The Business Builder Cohort | Summit Valor VentureLab",
+    "Join Summit Valor VentureLab's four-week Business Builder programme, January 31 to February 28, 2027. Early-bird fee ₦75,000; reserve through Nestuge.",
   ],
-  "/contact": [
-    "Contact Summit Valor | Business Consulting",
-    "Talk to Summit Valor about business strategy, systems, operations, staffing and talent support, and practical help for your next stage of growth.",
+  "/consultation-request/standard": [
+    "Book a Strategy & Clarity Consultation | Summit Valor",
+    "Request a 60-minute strategy and clarity consultation with Summit Valor for immediate direction on your startup or business.",
+  ],
+  "/consultation-request/in-depth": [
+    "Book an Operations & Funding-Readiness Diagnostic | Summit Valor",
+    "Request a two-hour operations and funding-readiness diagnostic with a written Operational & Readiness Scorecard.",
   ],
   "/privacy-policy": [
     "Privacy Policy | Summit Valor",

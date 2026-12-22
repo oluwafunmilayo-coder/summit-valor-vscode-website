@@ -6,7 +6,7 @@ import Footer from "../components/Footer";
 const linkedinUrl =
   "https://www.linkedin.com/pulse/you-dont-have-build-your-business-alone-finding-direction-3xcne";
 const communityUrl =
-  "https://chat.whatsapp.com/D8OaPaBSy9q5tfv5LEsGNe";
+  "https://t.me/+mXTyUmzyOrQ2ZjY0";
 
 export default function YouDontHaveToBuildAlone() {
   return (

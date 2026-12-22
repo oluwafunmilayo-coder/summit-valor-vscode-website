@@ -19,7 +19,7 @@ export default function ReviewCard({ review }) {
       <blockquote className="mt-5 flex-1 text-base leading-7 text-gray-700">
         “{review.content}”
       </blockquote>
-      <div className="mt-6 flex items-center gap-4 border-t border-gray-200 pt-4">
+      <div className="mt-6 flex items-center gap-4 border-t border-slate-200 pt-4">
         <img
           src={review.image}
           alt=""

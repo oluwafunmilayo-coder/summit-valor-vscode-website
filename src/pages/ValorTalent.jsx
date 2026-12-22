@@ -93,7 +93,7 @@ export default function ValorTalent() {
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Link
-                  to="/contact"
+                  to="/consultation-request/in-depth"
                   className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[#5B21B6] px-6 py-3 font-semibold text-white transition-colors hover:bg-[#4C1D95] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5B21B6]"
                 >
                   Talk to us about your team{" "}
@@ -217,7 +217,7 @@ export default function ValorTalent() {
                     {option.description}
                   </p>
                   <Link
-                    to="/contact"
+                    to="/consultation-request/in-depth"
                     className="mt-5 inline-flex min-h-11 items-center gap-2 font-semibold text-[#5B21B6] hover:text-[#4C1D95] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5B21B6]"
                   >
                     {option.label} <FiArrowRight aria-hidden="true" />

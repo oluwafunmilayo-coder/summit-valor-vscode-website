@@ -33,8 +33,9 @@ export default function SOPStarterTemplateCard({ showBenefits = false }) {
         <p className="mt-4 leading-7 text-gray-600">
           Stop running your business from memory. Document recurring tasks,
           organise your processes and make delegation easier with this
-          beginner-friendly template for founders, freelancers and small
-          business owners.
+          beginner-friendly template for startup founders and growing
+          businesses ready to document workflows, delegate cleanly, and build
+          scalable structure.
         </p>
         {showBenefits && (
           <div className="mt-6">

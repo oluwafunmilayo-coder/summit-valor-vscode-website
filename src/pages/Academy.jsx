@@ -16,7 +16,7 @@ import Footer from "../components/Footer";
 import Navbar from "../components/Navbar";
 import { Link } from "react-router-dom";
 
-const founderWaitlistUrl = "https://tally.so/r/KpY6ak";
+const businessBuilderUrl = "https://nestuge.com/watihq9cu";
 const youtubeUrl = "https://youtube.com/@summitvalor";
 
 const learningTracks = [
@@ -96,25 +96,27 @@ export default function Academy() {
               className="max-w-4xl"
             >
               <p className="font-semibold uppercase tracking-[0.35em] text-purple-300">
-                PRACTICAL BUSINESS EDUCATION
+                ENROLLMENT OPEN · COHORT STARTS JANUARY 31, 2027
               </p>
-              <h1 className="mt-7 text-5xl font-bold leading-tight md:text-6xl lg:text-7xl">
-                Summit Valor VentureLab
+              <h1 className="mt-7 text-4xl font-bold leading-tight md:text-6xl">
+                The Business Builder: A 4-Week Implementation Programme by
+                Summit Valor VentureLab.
               </h1>
               <p className="mt-8 max-w-3xl text-xl leading-9 text-purple-100">
-                Summit Valor VentureLab teaches business owners practical
-                fundamentals in business structuring, operations, strategy,
-                leadership, and financial management—supported by masterclasses
-                and business experiments.
+                Move beyond having a business idea or scattered daily
+                operations. Over 4 structured weeks, work alongside Summit
+                Valor&apos;s consultants to build a validated business
+                foundation, repeatable systems, and a clear plan for funding
+                and growth.
               </p>
               <div className="mt-12 flex flex-col gap-4 sm:flex-row">
                 <a
-                  href={founderWaitlistUrl}
+                  href={businessBuilderUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-3 rounded-xl bg-white px-8 py-4 font-semibold text-purple-700 transition hover:-translate-y-1 hover:bg-gray-100 hover:shadow-xl"
                 >
-                  Join the Founder Community Waitlist
+                  Reserve Your Early-Bird Spot on Nestuge
                   <FiArrowRight />
                 </a>
                 <a
@@ -128,6 +130,90 @@ export default function Academy() {
                 </a>
               </div>
             </motion.div>
+          </div>
+        </section>
+
+        <section className="bg-[#faf8f5] py-20 sm:py-24">
+          <div className="mx-auto max-w-7xl px-6">
+            <div className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
+              <div>
+                <p className="font-semibold uppercase tracking-[0.25em] text-purple-700">
+                  FEATURED COHORT PROGRAMME · LIMITED EARLY-BIRD SLOTS
+                </p>
+                <h2 className="mt-5 text-3xl font-bold leading-tight text-gray-900 sm:text-4xl">
+                  What You&apos;ll Walk Away With by February 28, 2027
+                </h2>
+                <ul className="mt-8 space-y-5">
+                  {[
+                    [
+                      "Validated Business Foundation",
+                      "Sharpened positioning, clear value proposition, and refined business model.",
+                    ],
+                    [
+                      "Marketing & Sales Engine",
+                      "Practical positioning and customer acquisition strategy you can execute immediately.",
+                    ],
+                    [
+                      "Structured Operations & Systems",
+                      "Core workflows, SOPs, and operational structure so your business runs cleanly.",
+                    ],
+                    [
+                      "Finance, Funding & Growth Plan",
+                      "Financial clarity and an actionable roadmap built for funding readiness and scale.",
+                    ],
+                  ].map(([title, description]) => (
+                    <li key={title} className="border-l-2 border-purple-600 pl-5">
+                      <h3 className="font-semibold text-gray-900">{title}</h3>
+                      <p className="mt-1 leading-7 text-gray-600">
+                        {description}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <aside className="rounded-3xl border border-purple-100 bg-white p-7 shadow-sm sm:p-9">
+                <h3 className="text-2xl font-bold text-gray-900">
+                  Programme Details &amp; Investment
+                </h3>
+                <dl className="mt-6 space-y-5 text-gray-700">
+                  <div>
+                    <dt className="font-semibold text-gray-900">Dates</dt>
+                    <dd className="mt-1">January 31 – February 28, 2027</dd>
+                  </div>
+                  <div>
+                    <dt className="font-semibold text-gray-900">Format</dt>
+                    <dd className="mt-1">
+                      4-Week Guided VentureLab Programme (live sessions,
+                      practical frameworks &amp; implementation)
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="font-semibold text-gray-900">
+                      Early-Bird Fee
+                    </dt>
+                    <dd className="mt-1 text-2xl font-bold text-purple-800">
+                      ₦75,000 <span className="text-sm font-medium">Limited slots</span>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="font-semibold text-gray-900">
+                      Regular Fee
+                    </dt>
+                    <dd className="mt-1">₦100,000</dd>
+                  </div>
+                </dl>
+                <a
+                  href={businessBuilderUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-8 inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-xl bg-[#5B21B6] px-6 py-4 text-center font-semibold text-white transition hover:bg-[#4C1D95]"
+                >
+                  Reserve Your Early-Bird Spot on Nestuge
+                  <FiArrowRight aria-hidden="true" />
+                </a>
+              </aside>
+            </div>
           </div>
         </section>
 
@@ -203,7 +289,7 @@ export default function Academy() {
                 </p>
               </div>
               <Link
-                to="/contact"
+                to="/consultation-request/standard"
                 className="inline-flex min-h-12 items-center justify-center gap-3 rounded-xl bg-[#211735] px-6 py-4 font-semibold text-white transition hover:bg-purple-800"
               >
                 Discuss staffing needs
@@ -269,22 +355,23 @@ export default function Academy() {
               <div className="grid items-start gap-12 lg:grid-cols-[1.2fr_0.8fr]">
                 <div>
                   <h2 className="mt-6 text-4xl font-bold leading-tight md:text-5xl">
-                    Build the Capabilities Your Business Needs.
+                    Build the Business You&apos;re Ready to Grow.
                   </h2>
                   <p className="mt-7 max-w-2xl text-lg leading-8 text-purple-100">
-                    Join the Founder Community waitlist for updates on
-                    practical business learning and founder connections.
+                    The Business Builder is a four-week implementation
+                    programme for founders ready to turn scattered operations
+                    into a clear, fundable, and repeatable business.
                   </p>
                 </div>
                 <div className="flex flex-col gap-4 lg:pt-10">
                   <a
-                    href={founderWaitlistUrl}
+                    href={businessBuilderUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center justify-center gap-3 rounded-xl bg-white px-7 py-4 font-semibold text-purple-700 transition hover:bg-gray-100"
                   >
-                    Join the Founder Community Waitlist
-                    <FiMessageCircle />
+                    Reserve Your Spot on Nestuge
+                    <FiArrowRight />
                   </a>
                   <a
                     href={youtubeUrl}
@@ -311,19 +398,20 @@ export default function Academy() {
           >
             <FiBookOpen className="mx-auto text-purple-300" size={34} />
             <h2 className="mt-6 text-4xl font-bold leading-tight md:text-5xl">
-              Build Your Business With Summit Valor.
+              Build Your Business With Summit Valor VentureLab.
             </h2>
             <p className="mx-auto mt-7 max-w-3xl text-lg leading-8 text-purple-100">
-              Connect with fellow founders and hear about practical learning
-              and business development opportunities as they become available.
+              Join The Business Builder for four weeks of practical
+              implementation, structured operations, and a clear plan for
+              funding and growth.
             </p>
             <a
-              href={founderWaitlistUrl}
+              href={businessBuilderUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-11 inline-flex items-center justify-center gap-3 rounded-xl bg-white px-8 py-4 font-semibold text-purple-700 transition hover:-translate-y-1 hover:bg-gray-100 hover:shadow-xl"
             >
-              Join the Founder Community Waitlist
+              Reserve Your Early-Bird Spot on Nestuge
               <FiArrowRight />
             </a>
           </motion.div>

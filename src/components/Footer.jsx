@@ -1,67 +1,35 @@
-import { motion } from "framer-motion";
-import {
-  FiArrowRight,
-  FiAtSign,
-  FiBookOpen,
-  FiExternalLink,
-  FiFacebook,
-  FiInstagram,
-  FiLinkedin,
-  FiPlayCircle,
-  FiUsers,
-  FiYoutube,
-} from "react-icons/fi";
+import { FiArrowRight, FiFacebook, FiInstagram, FiLinkedin } from "react-icons/fi";
 import { Link } from "react-router-dom";
 
-const communityUrl =
-  "https://whatsapp.com/channel/0029VbCoxAI6hENkzMpkL747";
-const contactEmail = "hello@summitvalor.com.ng";
-
-const exploreLinks = [
-  ["Home", "/"],
-  ["About Us", "/about"],
-  ["Business Consulting", "/services"],
-  ["Reviews", "/reviews"],
-  ["Resources", "/resources"],
-  ["Business Opportunities", "/opportunities"],
-  ["Partnerships", "/partnerships"],
-  ["Blog", "/blog"],
-  ["Industries", "/industries"],
+const quickLinks = [
+  { label: "Home", to: "/" },
+  { label: "Services", to: "/services" },
+  { label: "About Summit Valor", to: "/about" },
+  { label: "Client Reviews", to: "/reviews" },
 ];
 
 const ecosystemLinks = [
-  { label: "Business Consulting", to: "/services", icon: FiBookOpen },
-  { label: "Valor Talent", to: "/valor-talent", icon: FiUsers },
-  { label: "Founder Community", to: "/community", icon: FiAtSign },
-  { label: "Summit Valor VentureLab", to: "/academy", icon: FiPlayCircle },
-  { label: "Summit Operations Blueprint", to: "/resources", icon: FiBookOpen },
+  { label: "The Founder Room", to: "/founder-room" },
+  { label: "Opportunities Board", to: "/opportunities" },
+  { label: "Valor Talent", to: "/valor-talent" },
+  { label: "SOP Templates", to: "/blog/sop-starter-kit" },
 ];
 
 const socialLinks = [
   {
-    label: "LinkedIn",
-    href: "https://www.linkedin.com/company/summitva-agency/",
+    label: "Summit Valor on LinkedIn",
+    href: "https://linkedin.com/company/summit-valor",
     icon: FiLinkedin,
   },
   {
-    label: "Facebook",
-    href: "https://www.facebook.com/Summitvalorand",
-    icon: FiFacebook,
-  },
-  {
-    label: "Instagram",
-    href: "https://www.instagram.com/thesummitvalor/",
+    label: "@summitvalor_ on Instagram",
+    href: "https://instagram.com/summitvalor_",
     icon: FiInstagram,
   },
   {
-    label: "Threads",
-    href: "https://www.threads.com/@summit_va",
-    icon: FiAtSign,
-  },
-  {
-    label: "YouTube",
-    href: "https://youtube.com/@summitvalor",
-    icon: FiYoutube,
+    label: "Summit Valor on Facebook",
+    href: "https://facebook.com/summitvalor",
+    icon: FiFacebook,
   },
 ];
 
@@ -70,85 +38,51 @@ export default function Footer() {
 
   return (
     <>
-      <section className="bg-[#7651C9] py-16 text-white sm:py-20">
-        <motion.div
-          initial={{ opacity: 0, y: 28 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.55 }}
-          className="mx-auto max-w-7xl px-6"
-        >
-          <div className="grid items-center gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16">
-            <div>
-              <p className="font-semibold uppercase tracking-[0.25em] text-purple-200">
-                SUMMIT VALOR
-              </p>
-              <h2 className="mt-5 max-w-3xl text-3xl font-bold leading-tight sm:text-4xl md:text-5xl">
-                The Record Label for Businesses.
-              </h2>
-              <p className="mt-5 max-w-3xl text-lg leading-8 text-purple-100">
-                We help businesses build the systems, develop the people and
-                access the opportunities needed for sustainable growth.
-              </p>
-            </div>
-
-            <div className="flex flex-col gap-4 lg:pt-7">
-              <Link
-                to="/contact"
-                className="inline-flex min-h-14 items-center justify-center gap-3 rounded-xl bg-white px-7 py-4 font-semibold text-[#7651C9] transition hover:-translate-y-0.5 hover:bg-gray-100 hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-              >
-                Start a Conversation
-                <FiArrowRight aria-hidden="true" />
-              </Link>
-              <a
-                href={communityUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-14 items-center justify-center gap-3 rounded-xl border border-white/40 px-7 py-4 font-semibold transition hover:bg-white hover:text-[#7651C9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-              >
-                Join Our Community
-                <FiExternalLink aria-hidden="true" />
-              </a>
-            </div>
+      <section className="bg-purple-50 py-12 sm:py-14">
+        <div className="mx-auto flex max-w-7xl flex-col gap-6 px-5 sm:px-8 md:flex-row md:items-center md:justify-between lg:px-12">
+          <div className="max-w-2xl">
+            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#5B21B6]">
+              Build with confidence
+            </p>
+            <h2 className="mt-3 text-2xl font-semibold leading-tight text-[#24212B] sm:text-3xl">
+              Ready for clearer operations and a stronger next step?
+            </h2>
           </div>
-        </motion.div>
+          <Link
+            to="/consultation-request/in-depth"
+            className="inline-flex min-h-12 w-full shrink-0 items-center justify-center gap-2 rounded-lg bg-[#5B21B6] px-6 py-3 font-semibold text-white transition hover:bg-[#4C1D95] sm:w-auto"
+          >
+            Book a Diagnostic <FiArrowRight aria-hidden="true" />
+          </Link>
+        </div>
       </section>
 
-      <footer className="bg-[#211735] py-16 text-white sm:py-20">
-        <div className="mx-auto max-w-7xl px-6">
-          <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_1fr_1fr] lg:gap-10">
+      <footer className="bg-[#211735] py-12 text-white sm:py-16">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+          <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_1fr_0.9fr] lg:gap-12">
             <div>
               <Link
                 to="/"
                 aria-label="Summit Valor home"
-                className="inline-flex items-center gap-3 rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-purple-300"
+                className="inline-flex items-center gap-3"
               >
                 <img
                   src="/summit-valor-logo.png"
-                  alt="Summit Valor logo"
+                  alt=""
                   width="48"
                   height="48"
-                  className="h-12 w-auto"
+                  className="h-11 w-auto"
                 />
-                <span className="text-2xl font-bold">Summit Valor</span>
+                <span className="text-xl font-semibold">Summit Valor</span>
               </Link>
-              <p className="mt-6 text-xl font-semibold leading-8 text-white">
-                Bold move. Brave future.
-              </p>
-              <p className="mt-2 text-base font-medium leading-7 text-[#BDA9EC]">
-                The right systems. The right people. The right opportunities.
-                The right connections.
-              </p>
-              <p className="mt-4 max-w-sm leading-7 text-[#B8B8C2]">
-                We help aspiring entrepreneurs turn ideas into structured
-                ventures and help growing businesses strengthen their strategy,
-                systems, operations, and execution.
-              </p>
-              <p className="mt-4 font-medium text-gray-200">
-                Consulting · VentureLab · Opportunities · Founders Community
+              <p className="mt-5 max-w-sm leading-7 text-purple-100">
+                The record label for startups and growing businesses. We shape
+                founder ambition into strategic clarity, scalable systems, and
+                funding readiness through investor-grade plans, pitch decks,
+                SOPs, and practical execution support.
               </p>
               <div
-                className="mt-6 flex flex-wrap gap-3"
+                className="mt-5 flex gap-3"
                 aria-label="Summit Valor social media"
               >
                 {socialLinks.map(({ label, href, icon: Icon }) => (
@@ -157,25 +91,25 @@ export default function Footer() {
                     href={href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={`Summit Valor on ${label}`}
-                    className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/20 text-[#B8B8C2] transition hover:-translate-y-0.5 hover:border-purple-300 hover:bg-purple-700 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-purple-300"
+                    aria-label={label}
+                    className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/20 text-purple-100 transition hover:border-purple-300 hover:text-white"
                   >
-                    <Icon size={19} aria-hidden="true" />
+                    <Icon size={18} aria-hidden="true" />
                   </a>
                 ))}
               </div>
             </div>
 
             <div>
-              <h3 className="text-sm font-semibold uppercase tracking-[0.2em] text-white">
-                Explore
+              <h3 className="text-sm font-semibold uppercase tracking-[0.16em] text-white">
+                Quick Links
               </h3>
-              <ul className="mt-6 space-y-3">
-                {exploreLinks.map(([label, to]) => (
-                  <li key={label}>
+              <ul className="mt-5 space-y-3">
+                {quickLinks.map(({ label, to }) => (
+                  <li key={to}>
                     <Link
                       to={to}
-                      className="inline-flex rounded-sm text-[#B8B8C2] transition hover:text-purple-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-300"
+                      className="text-purple-100 transition hover:text-white"
                     >
                       {label}
                     </Link>
@@ -185,93 +119,42 @@ export default function Footer() {
             </div>
 
             <div>
-              <h3 className="text-sm font-semibold uppercase tracking-[0.2em] text-white">
-                Our Ecosystem
+              <h3 className="text-sm font-semibold uppercase tracking-[0.16em] text-white">
+                Ecosystem
               </h3>
-              <ul className="mt-6 space-y-4">
-                {ecosystemLinks.map(({ label, to, icon: Icon }) => (
-                  <li key={label}>
+              <ul className="mt-5 space-y-3">
+                {ecosystemLinks.map(({ label, to }) => (
+                  <li key={to}>
                     <Link
                       to={to}
-                      className="group inline-flex items-start gap-3 rounded-sm text-[#B8B8C2] transition hover:text-purple-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-300"
+                      className="text-purple-100 transition hover:text-white"
                     >
-                      <Icon
-                        className="mt-0.5 shrink-0 text-purple-300 transition group-hover:text-white"
-                        aria-hidden="true"
-                      />
-                      <span>{label}</span>
+                      {label}
                     </Link>
                   </li>
                 ))}
               </ul>
-              <a
-                href={communityUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-6 inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-white/20 px-4 py-2.5 font-semibold text-white transition hover:border-purple-300 hover:bg-purple-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-purple-300"
-              >
-                Join Our Community
-                <FiExternalLink aria-hidden="true" />
-              </a>
             </div>
 
             <div>
-              <h3 className="text-sm font-semibold uppercase tracking-[0.2em] text-white">
-                Let&apos;s Connect
+              <h3 className="text-sm font-semibold uppercase tracking-[0.16em] text-white">
+                Start a Conversation
               </h3>
-              <p className="mt-6 leading-7 text-[#B8B8C2]">
-                Have a business idea to develop or a business challenge to
-                solve? Let&apos;s start a conversation.
+              <p className="mt-5 leading-7 text-purple-100">
+                Choose a consultation to talk through your business stage,
+                priorities, and next steps.
               </p>
-              <ul className="mt-5 space-y-3">
-                <li>
-                  <Link
-                    to="/contact"
-                    className="inline-flex rounded-sm font-medium text-white transition hover:text-purple-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-300"
-                  >
-                    Contact Us
-                  </Link>
-                </li>
-                <li>
-                  <a
-                    href={`mailto:${contactEmail}?subject=Partnership%20Inquiry`}
-                    className="inline-flex rounded-sm text-[#B8B8C2] transition hover:text-purple-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-300"
-                  >
-                    Partnership Inquiries
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href={`mailto:${contactEmail}`}
-                    className="inline-flex break-all rounded-sm text-[#B8B8C2] transition hover:text-purple-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-300"
-                  >
-                    {contactEmail}
-                  </a>
-                </li>
-              </ul>
+              <Link
+                to="/consultation-request/in-depth"
+                className="mt-4 inline-flex min-h-11 items-center gap-2 font-semibold text-purple-200 transition hover:text-white"
+              >
+                Book a Diagnostic <FiArrowRight aria-hidden="true" />
+              </Link>
             </div>
           </div>
 
-          <div className="mt-14 flex flex-col gap-4 border-t border-white/15 pt-7 text-sm text-[#B8B8C2] sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+          <div className="mt-10 border-t border-white/15 pt-6 text-sm text-purple-200">
             <p>&copy; {year} Summit Valor. All rights reserved.</p>
-            <nav
-              aria-label="Legal"
-              className="flex flex-wrap items-center gap-x-3 gap-y-2"
-            >
-              <Link
-                to="/privacy-policy"
-                className="rounded-sm transition hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-300"
-              >
-                Privacy Policy
-              </Link>
-              <span aria-hidden="true">|</span>
-              <Link
-                to="/terms-and-conditions"
-                className="rounded-sm transition hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-300"
-              >
-                Terms and Conditions
-              </Link>
-            </nav>
           </div>
         </div>
       </footer>

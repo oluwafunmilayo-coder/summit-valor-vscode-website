@@ -29,7 +29,7 @@ export default function ServiceDetail() {
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link
-                to="/contact"
+                to="/consultation-request/in-depth"
                 className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[#5B21B6] px-6 py-3 font-semibold text-white transition-colors hover:bg-[#4C1D95] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5B21B6]"
               >
                 Discuss this service <FiArrowRight aria-hidden="true" />
@@ -138,7 +138,7 @@ export default function ServiceDetail() {
               </p>
             </div>
             <Link
-              to="/contact"
+              to="/consultation-request/in-depth"
               className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-lg bg-white px-6 py-3 font-semibold text-[#211735] transition-colors hover:bg-purple-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               Book a Consultation <FiArrowRight aria-hidden="true" />

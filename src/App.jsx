@@ -6,7 +6,6 @@ import Academy from "./pages/Academy";
 import FounderCommunity from "./pages/FounderCommunity";
 import Opportunities from "./pages/Opportunities";
 import Partnerships from "./pages/Partnerships";
-import Contact from "./pages/Contact";
 import ConsultationRequest from "./pages/ConsultationRequest";
 import About from "./pages/About";
 import Industries from "./pages/Industries";
@@ -44,10 +43,17 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/academy" element={<Academy />} />
           <Route path="/podcast" element={<Navigate to="/blog" replace />} />
-          <Route path="/community" element={<FounderCommunity />} />
+          <Route path="/founder-room" element={<FounderCommunity />} />
+          <Route
+            path="/community"
+            element={<Navigate to="/founder-room" replace />}
+          />
           <Route path="/opportunities" element={<Opportunities />} />
           <Route path="/partnerships" element={<Partnerships />} />
-          <Route path="/events" element={<Navigate to="/community" replace />} />
+          <Route
+            path="/events"
+            element={<Navigate to="/founder-room" replace />}
+          />
           <Route path="/about" element={<About />} />
           <Route path="/services" element={<Services />} />
           <Route path="/services/:serviceSlug" element={<ServiceDetail />} />
@@ -71,7 +77,10 @@ function App() {
           <Route path="/blog/sop-starter-kit" element={<SOPStarterKit />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
           <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
-          <Route path="/contact" element={<Contact />} />
+          <Route
+            path="/contact"
+            element={<Navigate to="/consultation-request/standard" replace />}
+          />
           <Route
             path="/consultation-request/:packageId"
             element={<ConsultationRequest />}
