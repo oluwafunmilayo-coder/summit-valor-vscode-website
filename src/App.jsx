@@ -3,6 +3,8 @@ import { Routes, Route, Navigate } from "react-router-dom";
 
 import Home from "./pages/Home";
 import Academy from "./pages/Academy";
+import Events from "./pages/Events";
+import EventDetail from "./pages/EventDetail";
 import FounderCommunity from "./pages/FounderCommunity";
 import Opportunities from "./pages/Opportunities";
 import Partnerships from "./pages/Partnerships";
@@ -42,7 +44,16 @@ function App() {
       <RouteTransitions>
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/academy" element={<Academy />} />
+          <Route path="/venturelab" element={<Academy />} />
+          <Route path="/academy" element={<Navigate to="/venturelab" replace />} />
+          <Route
+            path="/founderexperience"
+            element={<EventDetail eventId="founder-experience" />}
+          />
+          <Route
+            path="/thebusinesstable"
+            element={<EventDetail eventId="the-business-table" />}
+          />
           <Route path="/podcast" element={<Navigate to="/blog" replace />} />
           <Route path="/founder-room" element={<FounderCommunity />} />
           <Route
@@ -51,10 +62,7 @@ function App() {
           />
           <Route path="/opportunities" element={<Opportunities />} />
           <Route path="/partnerships" element={<Partnerships />} />
-          <Route
-            path="/events"
-            element={<Navigate to="/founder-room" replace />}
-          />
+          <Route path="/events" element={<Events />} />
           <Route path="/about" element={<About />} />
           <Route path="/services" element={<Services />} />
           <Route path="/services/:serviceSlug" element={<ServiceDetail />} />

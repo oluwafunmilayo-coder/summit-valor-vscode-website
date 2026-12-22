@@ -150,7 +150,7 @@ export default function Home() {
               </p>
               <div className="mt-6 flex flex-col gap-3 sm:flex-row">
                 <Link
-                  to="/academy"
+                  to="/venturelab"
                   className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[#5B21B6] px-5 py-3 text-center font-semibold text-white transition hover:bg-[#4C1D95]"
                 >
                   Explore VentureLab <FiArrowRight aria-hidden="true" />
@@ -167,7 +167,7 @@ export default function Home() {
               </div>
             </div>
             <Link
-              to="/academy"
+              to="/venturelab"
               aria-label="View the VentureLab Business Builder Cohort 01 programme"
               className="mx-auto block w-full max-w-[180px] overflow-hidden rounded-2xl border border-purple-100 bg-white shadow-lg transition hover:-translate-y-1 hover:shadow-xl lg:mx-0"
             >

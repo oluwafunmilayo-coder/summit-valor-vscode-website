@@ -86,9 +86,21 @@ const pageMeta = {
     "SOP Starter Kit | Summit Valor",
     "Download ready-to-use SOP templates and build repeatable processes for client onboarding, quality control, and team handoffs.",
   ],
-  "/academy": [
+  "/venturelab": [
     "The Business Builder Cohort | Summit Valor VentureLab",
     "Join Summit Valor VentureLab's four-week Business Builder programme, January 31 to February 28, 2027. Early-bird fee ₦75,000; reserve through Nestuge.",
+  ],
+  "/events": [
+    "2027 Events & Training Calendar | Summit Valor Enterprises",
+    "Explore Summit Valor's 2027 Venture Lab training cohort, The Founder Experience Virtual Pitchathon, The Business Table, and upcoming professional open classes.",
+  ],
+  "/founderexperience": [
+    "The Founder Experience Virtual Pitchathon | Summit Valor",
+    "Join The Founder Experience on March 20, 2027. Review ticket categories, event details, and the separate founder pitch application process.",
+  ],
+  "/thebusinesstable": [
+    "The Business Table | Summit Valor",
+    "Get updates about The Business Table, Summit Valor's in-person business networking and engagement event planned for April 2027.",
   ],
   "/consultation-request/standard": [
     "Book a Strategy & Clarity Consultation | Summit Valor",
@@ -186,9 +198,9 @@ export default function Seo() {
     }
     canonical.href = pageUrl;
 
-    const structuredDataId = "academy-structured-data";
+    const structuredDataId = "venturelab-structured-data";
     let structuredData = document.getElementById(structuredDataId);
-    if (pathname === "/academy") {
+    if (pathname === "/venturelab") {
       if (!structuredData) {
         structuredData = document.createElement("script");
         structuredData.id = structuredDataId;
@@ -198,8 +210,8 @@ export default function Seo() {
       structuredData.textContent = JSON.stringify({
         "@context": "https://schema.org",
         "@type": "WebPage",
-        name: pageMeta["/academy"][0],
-        description: pageMeta["/academy"][1],
+        name: pageMeta["/venturelab"][0],
+        description: pageMeta["/venturelab"][1],
         url: pageUrl,
         keywords:
           "business fundamentals, business structuring, business operations, business strategy, business leadership, financial management, business masterclasses, business experiments",

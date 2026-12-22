@@ -181,6 +181,33 @@ export default function Academy() {
           </div>
         </section>
 
+        <section className="bg-white py-12 sm:py-16">
+          <div className="mx-auto max-w-7xl px-6">
+            <div className="grid gap-7 rounded-[2rem] border border-purple-100 bg-[#f4efff] p-7 sm:p-10 lg:grid-cols-[1fr_auto] lg:items-center lg:p-12">
+              <div>
+                <p className="text-sm font-semibold uppercase tracking-[0.2em] text-purple-700">
+                  VENTURELAB · 2027 CALENDAR
+                </p>
+                <h2 className="mt-4 font-serif text-3xl font-medium text-[#241B35] sm:text-4xl">
+                  Your next opportunity to learn and connect.
+                </h2>
+                <p className="mt-4 max-w-3xl leading-7 text-gray-600">
+                  Explore the 2027 calendar of VentureLab training, founder
+                  events, and open classes, with confirmed details and
+                  registration status in one place.
+                </p>
+              </div>
+              <Link
+                to="/events"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#5B21B6] px-6 py-3 text-center font-semibold text-white transition hover:bg-[#4C1D95]"
+              >
+                View the Events &amp; Training Calendar
+                <FiArrowRight aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+        </section>
+
         <section id="learning-options" className="bg-[#faf8f5] py-24 sm:py-28">
           <div className="mx-auto max-w-7xl px-6">
             <motion.div

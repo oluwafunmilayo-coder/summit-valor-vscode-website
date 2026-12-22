@@ -98,7 +98,7 @@ export default function ThankYou() {
                 Explore practical learning areas for entrepreneurs and
                 professionals.
               </p>
-              <Link to="/academy" className="mt-5 inline-flex font-semibold text-purple-700">
+              <Link to="/venturelab" className="mt-5 inline-flex font-semibold text-purple-700">
                 Explore VentureLab →
               </Link>
             </div>

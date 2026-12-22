@@ -12,7 +12,8 @@ const quickLinks = [
 ];
 
 const ecosystemLinks = [
-  { label: "VentureLab", to: "/academy" },
+  { label: "VentureLab", to: "/venturelab" },
+  { label: "VentureLab Events & Training Calendar", to: "/events" },
   { label: "The Founder Room", to: "/founder-room" },
   { label: "Opportunities Board", to: "/opportunities" },
   { label: "Valor Talent", to: "/valor-talent" },
