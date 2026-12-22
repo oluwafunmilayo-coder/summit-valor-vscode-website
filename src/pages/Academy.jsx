@@ -88,7 +88,7 @@ export default function Academy() {
           style={{ backgroundImage: "url('/hero-image.jpg')" }}
         >
           <div className="absolute inset-0 bg-[#14071f]/85" />
-          <div className="relative mx-auto flex min-h-[650px] max-w-7xl items-center px-6 pb-28 lg:min-h-[760px]">
+          <div className="relative mx-auto grid min-h-[650px] max-w-7xl items-center gap-10 px-6 pb-20 lg:min-h-[760px] lg:grid-cols-[1.25fr_0.75fr] lg:gap-8 lg:pb-28">
             <motion.div
               initial={{ opacity: 0, y: 32 }}
               animate={{ opacity: 1, y: 0 }}
@@ -129,6 +129,28 @@ export default function Academy() {
                   <FiYoutube />
                 </a>
               </div>
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.15 }}
+              className="mx-auto w-full max-w-[360px] lg:max-w-[400px]"
+            >
+              <a
+                href={businessBuilderUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="View The Business Builder registration on Nestuge"
+                className="block overflow-hidden rounded-3xl border border-white/20 bg-white shadow-2xl transition hover:-translate-y-1 hover:shadow-purple-950/40"
+              >
+                <img
+                  src="/venturelab-business-builder-cohort-01.png"
+                  alt="Venture Lab Cohort 01: The Business Builder. A four-week programme from January 31 to February 28, 2027, with early-bird fee ₦75,000 and regular fee ₦100,000."
+                  width="640"
+                  height="800"
+                  className="h-auto w-full"
+                />
+              </a>
             </motion.div>
           </div>
         </section>
