@@ -611,6 +611,36 @@ function OpportunityCard({ item, index }) {
   );
 }
 
+function OpportunityCardList({ items }) {
+  const columns = [
+    items.filter((_, index) => index % 2 === 0),
+    items.filter((_, index) => index % 2 === 1),
+  ];
+
+  return (
+    <>
+      <div className="space-y-6 lg:hidden">
+        {items.map((item, index) => (
+          <OpportunityCard key={item.title} item={item} index={index} />
+        ))}
+      </div>
+      <div className="hidden gap-6 lg:grid lg:grid-cols-2">
+        {columns.map((column, columnIndex) => (
+          <div className="flex flex-col gap-6" key={columnIndex}>
+            {column.map((item, index) => (
+              <OpportunityCard
+                key={item.title}
+                item={item}
+                index={index * 2 + columnIndex}
+              />
+            ))}
+          </div>
+        ))}
+      </div>
+    </>
+  );
+}
+
 export default function Opportunities() {
   const [selectedSector, setSelectedSector] = useState("all");
   const selectedSectorLabel =
@@ -717,11 +747,7 @@ export default function Opportunities() {
               </p>
             </div>
 
-            <div className="grid gap-6 lg:grid-cols-2">
-              {filteredOpportunities.map((item, index) => (
-                <OpportunityCard key={item.title} item={item} index={index} />
-              ))}
-            </div>
+            <OpportunityCardList items={filteredOpportunities} />
             {filteredOpportunities.length === 0 && (
               <div className="rounded-2xl border border-dashed border-gray-300 bg-white p-8 text-center">
                 <p className="font-semibold text-gray-900">
@@ -762,11 +788,7 @@ export default function Opportunities() {
                 application window has not been confirmed.
               </p>
             </div>
-            <div className="grid gap-6 lg:grid-cols-2">
-              {filteredMonitoredOpportunities.map((item, index) => (
-                <OpportunityCard key={item.title} item={item} index={index} />
-              ))}
-            </div>
+            <OpportunityCardList items={filteredMonitoredOpportunities} />
             {filteredMonitoredOpportunities.length === 0 && (
               <div className="rounded-2xl border border-dashed border-gray-300 bg-[#faf8f5] p-8 text-center">
                 <p className="font-semibold text-gray-900">
