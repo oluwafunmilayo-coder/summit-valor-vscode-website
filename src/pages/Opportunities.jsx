@@ -200,15 +200,15 @@ const opportunities = [
     status: "Closes 31 Dec 2026",
     statusType: "closing",
     description:
-      "BMZ-backed catalytic funding for innovative startups with development impact that have moved beyond the formation stage and are ready to scale.",
+      "A BMZ-backed funding programme for privately owned, profit-oriented startups with initial revenue, a proven concept, development impact and growth potential. The current call includes Nigeria.",
     eligibility:
-      "For eligible, privately owned, revenue-generating startups registered or planning to register in a participating country. A viable business plan and at least €100,000 in matching funds are required; check the official criteria.",
+      "For privately owned, profit-oriented startups registered in a current target country or planning to register there before investment. Applicants need a technical proof of concept, initial revenue, an annual financial statement and a viable plan to secure matching funds of at least the grant amount.",
     benefit:
-      "The current call offers €100,000 in non-dilutive capital through a matching-funds model, alongside technical assistance. Funds support local business expansion and are subject to programme terms.",
-    url: "https://www.developpp.de/en/application/ventures/",
-    cta: "Apply through develoPPP",
-    sourceUrl: "https://www.developpp.de/en/funding-programme/startups/",
-    sourceLabel: "Official programme & country details",
+      "The programme offers up to €100,000 in catalytic funding through a matching-funds model, subject to selection and programme conditions. At least an equal amount of matching capital must be secured before disbursement.",
+    url: "https://oap.developpp.de/",
+    cta: "Apply on the official portal",
+    sourceUrl: "https://www.developpp.de/en/application/ventures/",
+    sourceLabel: "Current call & eligibility (verified 26 Dec 2026)",
   },
   {
     title: "Africa Youth Climate Fund",
@@ -255,20 +255,156 @@ const opportunities = [
     sectors: allSectors,
     category: "Entrepreneurship grant & training",
     location: "Africa-wide",
-    deadline: "Applications open 1 January 2027",
+    deadline:
+      "1 January–1 March 2027, ending at midnight (timezone not specified by TEF).",
     status: "Opens 1 Jan 2027",
     statusType: "upcoming",
     description:
       "The Tony Elumelu Foundation Entrepreneurship Programme supports African entrepreneurs through business training, mentorship and seed funding.",
     eligibility:
-      "Applications are open to African entrepreneurs. Review the official programme page for the 2027 eligibility requirements and application process.",
+      "Applicants must be African, at least 18, reside in Africa, and have a business idea or a business no older than five years. Previous beneficiaries of TEF programmes are not eligible; check TEFConnect for the 2027 application requirements.",
     benefit:
-      "Recent programme cycles have listed US$5,000 in seed capital for selected entrepreneurs, alongside business training and mentorship. Funding is competitive and not guaranteed.",
-    url: "https://www.tonyelumelufoundation.org/tef-entrepreneurship-programme?trk=public_post_comment-text&utm_source=chatgpt.com",
-    cta: "Apply when applications open",
+      "Selected participants who complete the required training, investment-readiness steps and verification may receive US$5,000 non-refundable seed capital, alongside training and mentorship. Funding is competitive and not guaranteed.",
+    url: "https://tefconnect.com/",
+    cta: "Visit TEFConnect",
     sourceUrl:
       "https://www.tonyelumelufoundation.org/tef-entrepreneurship-programme",
-    sourceLabel: "Official TEF Entrepreneurship Programme",
+    sourceLabel: "Programme terms & annual dates (verified 26 Dec 2026)",
+  },
+  {
+    title: "Development Innovation Ventures (DIV) Fund",
+    sectors: allSectors,
+    category: "Development impact grant",
+    location: "Low- and middle-income countries · Nigeria eligible",
+    deadline: "Rolling applications; no fixed deadline.",
+    status: "Rolling applications",
+    statusType: "available",
+    description:
+      "The DIV Fund backs evidence-driven innovations with the potential to improve lives cost-effectively and scale sustainably in low- and middle-income countries.",
+    eligibility:
+      "Organizations such as nonprofits, social enterprises, startups, private companies, universities and consortia may apply for projects in eligible low- or middle-income countries. Individuals without a legally incorporated entity and projects implemented exclusively in high-income countries are not eligible.",
+    benefit:
+      "Competitive grants are available in three stages: up to US$300,000 for pilots, up to US$1 million to test impact and scale readiness, and up to US$4 million for scaling validated innovations. Funding is not guaranteed; applicants must meet the stage-specific evidence, cost-effectiveness and scale criteria.",
+    url: "https://div.fund/apply/form",
+    cta: "Review criteria and apply",
+    sourceUrl: "https://div.fund/apply",
+    sourceLabel: "Official DIV application & funding stages (verified 26 Dec 2026)",
+  },
+  {
+    title: "EF Hult Prize 2027",
+    sectors: allSectors,
+    category: "Student startup competition",
+    location: "Global · international student teams",
+    deadline:
+      "No registration closing date is published on the official registration page. Qualifiers run September–February.",
+    status: "2027 registration available",
+    statusType: "available",
+    description:
+      "A year-long global startup competition for university and college students developing for-profit businesses addressing global challenges.",
+    eligibility:
+      "Teams must have 2–4 members, all currently enrolled in a degree-seeking university or college programme. Every member must be at least 18 by 28 February 2027. Confirm country and full terms during registration.",
+    benefit:
+      "The winning team can receive US$1 million in seed funding. Competition stages also include mentorship and a digital incubator; advancement and funding are competitive.",
+    url: "https://www.hultprize.org/register",
+    cta: "Register your team",
+    sourceUrl: "https://www.hultprize.org/competition",
+    sourceLabel: "Official competition journey & terms (verified 26 Dec 2026)",
+  },
+  {
+    title: "DBN BizAid Entrepreneurship Training",
+    sectors: allSectors,
+    category: "Free business training",
+    location: "Nigeria",
+    deadline: "Self-paced courses; no application deadline listed.",
+    status: "Online learning available",
+    statusType: "available",
+    description:
+      "The Development Bank of Nigeria's BizAid Academy provides self-paced online business courses, including bookkeeping, marketing and sales, access to finance, and sustainability.",
+    eligibility:
+      "The BizAid platform is open to aspiring entrepreneurs and MSMEs in Nigeria. Account registration is required to access courses; workshop and pitch programme requirements are cohort-specific.",
+    benefit:
+      "Free online learning and business resources. DBN says selected top-performing businesses may be invited to in-person training and pitch opportunities; any grant funding is competitive, not guaranteed, and 2027 cohort dates have not been confirmed.",
+    url: "https://learning.devbankng.com/register",
+    cta: "Register for BizAid",
+    sourceUrl: "https://bizaid.devbankng.com/",
+    sourceLabel: "Official BizAid platform (verified 26 Dec 2026)",
+  },
+  {
+    title: "SMEsabi Free Entrepreneurship & Financial Literacy Courses",
+    sectors: allSectors,
+    category: "Free business training",
+    location: "Nigeria",
+    deadline: "Self-paced online courses; no application deadline.",
+    status: "Courses available",
+    statusType: "available",
+    description:
+      "SMEsabi offers self-paced online courses in basic and advanced financial literacy and entrepreneurship fundamentals for people starting or growing a business.",
+    eligibility:
+      "Courses are available online to Nigerian learners and entrepreneurs. Create an account on the SMEsabi learning platform to enrol.",
+    benefit:
+      "The courses are free. Learners who successfully complete the assessments can receive a certificate endorsed by FUT Minna and GIZ; course completion does not guarantee financing.",
+    url: "https://www.smesabi.com/lms/login/signup.php",
+    cta: "Create a free course account",
+    sourceUrl: "https://www.smesabi.com/",
+    sourceLabel: "Official SMEsabi course page (verified 26 Dec 2026)",
+  },
+  {
+    title: "Google Skilling Africa",
+    sectors: allSectors,
+    category: "Free digital and AI skills training",
+    location: "Africa",
+    deadline: "Online learning available; no application deadline.",
+    status: "Free learning available",
+    statusType: "available",
+    description:
+      "Google's Skilling Africa offers bite-sized digital and AI learning resources for people developing their careers or growing a business.",
+    eligibility:
+      "The official page presents the learning resources for African learners, professionals and business owners; choose a learning path on the platform.",
+    benefit:
+      "The Skilling Africa courses are described by Google as free and available for self-paced learning, including offline access. No grant or business funding is offered.",
+    url: "https://skillingafrica.withgoogle.com/",
+    cta: "Start learning with Google",
+    sourceUrl: "https://grow.google/intl/ssa-en/",
+    sourceLabel: "Official Google Africa learning page (verified 26 Dec 2026)",
+  },
+  {
+    title: "AWEC Entrepreneur Essentials 2.0",
+    sectors: ["women-led", "general"],
+    category: "Free women-led business training",
+    location: "Africa",
+    deadline: "Always-on, self-paced course; no application deadline.",
+    status: "Free course available",
+    statusType: "available",
+    description:
+      "The African Women Entrepreneurship Cooperative's online mini-course helps women entrepreneurs assess and strengthen their businesses through practical modules.",
+    eligibility:
+      "Open to African women entrepreneurs at any business stage, including aspiring and established founders.",
+    benefit:
+      "The self-paced course is free and offers an AWEC digital badge after successful completion of all ten modules. It is a training programme, not a cash grant.",
+    url: "https://awecentrepreneuressentials.mykajabi.com/opt-in",
+    cta: "Sign up for the free course",
+    sourceUrl: "https://www.weareawec.org/awec-entrepreneur-essentials",
+    sourceLabel: "Official AWEC course page (verified 26 Dec 2026)",
+  },
+  {
+    title: "Rotary Means Business Youth Business Innovation Challenge",
+    sectors: ["food", "technology", "climate", "health", "general"],
+    category: "Business challenge & accelerator",
+    location: "Nigeria",
+    deadline:
+      "No application deadline is published. The official page says applications and inquiries are open.",
+    status: "Applications / inquiries open",
+    statusType: "available",
+    description:
+      "The Rotary Means Business Fellowship Nigeria initiative combines business training, mentorship and pitching for Nigerian entrepreneurs with viable business or community solutions.",
+    eligibility:
+      "The official page identifies Nigerian RMBians and Rotarians as eligible participants. It lists agribusiness, technology, clean energy, creative industries, health, education and light manufacturing. Confirm eligibility with the organisers before applying.",
+    benefit:
+      "Top finalists may receive non-equity grants and investor connections; grant amounts and any application or participation fees are not specified on the official page.",
+    url: "https://www.rmbnigeria.com/contact",
+    cta: "Contact the organisers to apply",
+    sourceUrl: "https://www.rmbnigeria.com/activities/ybic",
+    sourceLabel: "Official challenge details (verified 26 Dec 2026)",
   },
 ];
 
@@ -318,6 +454,26 @@ const monitoredOpportunities = [
     secondarySourceUrl:
       "https://sii774.womenaffairs.gov.ng/grants",
     secondarySourceLabel: "Official SII 774 grant portal",
+  },
+  {
+    title: "Bet9ja Foundation ScaleUp Accelerator",
+    sectors: allSectors,
+    category: "Nigerian business accelerator & grant",
+    location: "Nigeria",
+    deadline:
+      "No next-cohort deadline is published. The Foundation describes ScaleUp 2.0 as completed and says new-cycle announcements will be shared through its channels.",
+    status: "Monitor — next cohort not announced",
+    statusType: "upcoming",
+    description:
+      "The Bet9ja Foundation ScaleUp Accelerator supports selected Nigerian founders with business development, mentorship, networks and non-dilutive grant funding. The official page reports its first two cohorts as completed.",
+    eligibility:
+      "Past cohort requirements included a Nigerian founder aged 22–40 and a registered Nigerian business operating for at least six months, with demonstrable traction. Confirm the next cohort's criteria when announced.",
+    benefit:
+      "The Foundation reports grant funding of ₦3 million or more per selected startup and an additional pitch award; amounts and terms for a future cohort are not confirmed.",
+    url: "https://www.bet9jafoundation.org/scaleup",
+    cta: "Monitor Foundation programme updates",
+    sourceUrl: "https://www.bet9jafoundation.org/scaleup",
+    sourceLabel: "Official ScaleUp page (verified 26 Dec 2026)",
   },
   {
     title: "Africa's Business Heroes — 2027 watchlist",
