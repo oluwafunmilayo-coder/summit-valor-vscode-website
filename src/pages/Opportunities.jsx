@@ -250,6 +250,26 @@ const opportunities = [
       "https://dadani.buildwithori.com/opportunity/16vc-founder-grants-2027-mic-100",
     sourceLabel: "Opportunity listing (checked 21 Dec 2026)",
   },
+  {
+    title: "Tony Elumelu Foundation Entrepreneurship Programme 2027",
+    sectors: allSectors,
+    category: "Entrepreneurship grant & training",
+    location: "Africa-wide",
+    deadline: "Applications open 1 January 2027",
+    status: "Opens 1 Jan 2027",
+    statusType: "upcoming",
+    description:
+      "The Tony Elumelu Foundation Entrepreneurship Programme supports African entrepreneurs through business training, mentorship and seed funding.",
+    eligibility:
+      "Applications are open to African entrepreneurs. Review the official programme page for the 2027 eligibility requirements and application process.",
+    benefit:
+      "Recent programme cycles have listed US$5,000 in seed capital for selected entrepreneurs, alongside business training and mentorship. Funding is competitive and not guaranteed.",
+    url: "https://www.tonyelumelufoundation.org/tef-entrepreneurship-programme?trk=public_post_comment-text&utm_source=chatgpt.com",
+    cta: "Apply when applications open",
+    sourceUrl:
+      "https://www.tonyelumelufoundation.org/tef-entrepreneurship-programme",
+    sourceLabel: "Official TEF Entrepreneurship Programme",
+  },
 ];
 
 const monitoredOpportunities = [
@@ -277,27 +297,27 @@ const monitoredOpportunities = [
     secondarySourceLabel: "Official January 2027 announcement",
   },
   {
-    title: "Tony Elumelu Foundation Entrepreneurship Programme 2027",
-    sectors: allSectors,
-    category: "Entrepreneurship grant & training",
-    location: "Africa-wide",
+    title: "SII 774 Women's Grants",
+    sectors: ["women-led", "general", "food", "technology", "climate", "health"],
+    category: "Women-led grant programme",
+    location: "Nigeria · all 774 LGAs",
     deadline:
-      "TEF lists an annual application period of 1 January–1 March; confirm the 2027 call on TEFConnect.",
-    status: "Expected annual window — verify 2027 call",
+      "No application opening date or closing deadline has been published. The official registration page says the portal is still being prepared.",
+    status: "Monitor — registration portal not open",
     statusType: "upcoming",
     description:
-      "An annual programme supporting African entrepreneurs with training, mentorship, and non-returnable seed capital for selected participants.",
+      "SII 774 is a Federal Ministry of Women Affairs programme that provides non-repayable grants to Nigerian women to start or grow businesses, equip cooperatives or switch to clean cooking gas.",
     eligibility:
-      "African citizens aged 18 or older, living in Africa, with a business idea or a business no more than five years old. Applicants must not have benefited from a previous TEF programme; confirm all current criteria in the call.",
+      "The programme is for female Nigerian citizens aged 18 or older with a valid NIN and BVN and an active Nigerian bank account in their legal name. Category-specific requirements may apply, including CAC or cooperative documents.",
     benefit:
-      "Selected entrepreneurs may receive US$5,000 non-returnable seed capital, alongside training and mentorship. Funding is competitive and not guaranteed.",
-    url: "https://tefconnect.com/",
-    cta: "Check TEFConnect for 2027 updates",
-    sourceUrl:
-      "https://www.tonyelumelufoundation.org/tef-entrepreneurship-programme",
-    sourceLabel: "Eligibility & annual dates (TEF)",
-    secondarySourceUrl: "https://www.tonyelumelufoundation.org/",
-    secondarySourceLabel: "Seed-capital information (TEF)",
+      "Non-repayable grants range from ₦50,000 to ₦10 million across seven business tiers and special pathways for women-led agro-cooperatives and clean cooking support. Applications are free.",
+    url: "https://sii774.womenaffairs.gov.ng/grants?utm_source=chatgpt.com",
+    cta: "View official grant portal",
+    sourceUrl: "https://womenaffairs.gov.ng/sii774.php",
+    sourceLabel: "Federal Ministry of Women Affairs · official programme",
+    secondarySourceUrl:
+      "https://sii774.womenaffairs.gov.ng/grants",
+    secondarySourceLabel: "Official SII 774 grant portal",
   },
   {
     title: "Africa's Business Heroes — 2027 watchlist",
