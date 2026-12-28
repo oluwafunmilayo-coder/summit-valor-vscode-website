@@ -55,9 +55,9 @@ const pillars = [
   },
   {
     icon: FiUsers,
-    title: "Implementation & Valor Talent",
+    title: "Implementation & Business Performance",
     description:
-      "Put plans into practice and add vetted operational talent when the work is ready to scale.",
+      "Put strategic priorities into practice and strengthen business performance with practical implementation support.",
   },
 ];
 
@@ -66,26 +66,24 @@ export default function Home() {
     <div className="bg-white text-[#24212B]">
       <Navbar />
       <main>
-        <section className="bg-[#211735] pt-20 text-white">
+        <section className="bg-[#24074C] pt-20 text-white">
           <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-14 sm:px-8 sm:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 lg:px-12 lg:py-24">
             <div className="max-w-2xl">
               <p className="text-sm font-semibold uppercase tracking-[0.2em] text-purple-200">
-                The record label for startups &amp; growing businesses
+                SUMMIT VALOR ENTERPRISES · THE RECORD LABEL FOR BUSINESSES
               </p>
               <h1 className="mt-5 text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
-                Strategic Clarity, Scalable Systems, and Funding Readiness for
-                Startups &amp; Growing Businesses.
+                Strategy and management consulting for businesses ready to grow.
               </h1>
               <p className="mt-6 text-base leading-7 text-slate-200 sm:text-lg sm:leading-8">
-                Summit Valor is a business consulting firm that helps founders
-                replace operational chaos with documented structure, repeatable
-                workflows, and investor-ready documentation—backed by vetted talent
-                when you&apos;re ready to scale.
+                We help startups and established SMEs build structured,
+                efficient, and profitable businesses through strategy,
+                management, and implementation.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Link
                   to="/consultation-request/standard"
-                  className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-[#7651C9] px-5 py-3 text-center font-semibold text-white transition hover:bg-[#5B21B6] sm:w-auto"
+                  className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-[#F0E8FC] px-5 py-3 text-center font-semibold text-[#24074C] transition hover:bg-white sm:w-auto"
                 >
                   Book a Strategy &amp; Operations Consultation{" "}
                   <FiArrowRight aria-hidden="true" />
@@ -131,7 +129,7 @@ export default function Home() {
         </section>
 
         <section className="bg-white py-10 sm:py-14">
-          <div className="mx-auto grid max-w-7xl items-center gap-8 rounded-3xl border border-purple-100 bg-[#F8F6FC] px-6 py-7 sm:px-8 sm:py-9 lg:grid-cols-[1fr_auto] lg:px-10">
+          <div className="mx-auto grid max-w-7xl items-center gap-8 rounded-3xl border border-purple-100 bg-[#F0E8FC] px-6 py-7 sm:px-8 sm:py-9 lg:grid-cols-[1fr_auto] lg:px-10">
             <div>
               <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#5B21B6]">
                 Summit Valor VentureLab · Cohort 01
@@ -183,7 +181,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="bg-[#F8F6FC] py-16 sm:py-20 lg:py-24">
+        <section className="bg-[#F0E8FC] py-16 sm:py-20 lg:py-24">
           <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
             <div className="max-w-3xl">
               <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#5B21B6]">
@@ -254,7 +252,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="bg-[#211735] py-16 text-white sm:py-20 lg:py-24">
+        <section className="bg-[#24074C] py-16 text-white sm:py-20 lg:py-24">
           <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
             <div className="max-w-3xl">
               <p className="text-sm font-semibold uppercase tracking-[0.18em] text-purple-200">
@@ -384,7 +382,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="bg-[#F8F6FC] py-16 sm:py-20">
+        <section className="bg-[#F0E8FC] py-16 sm:py-20">
           <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-[0.75fr_1.25fr] lg:items-center lg:px-12">
             <div>
               <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#5B21B6]">
@@ -413,7 +411,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="bg-[#211735] py-14 text-white sm:py-16">
+        <section className="bg-[#24074C] py-14 text-white sm:py-16">
           <div className="mx-auto flex max-w-7xl flex-col gap-6 px-5 sm:px-8 md:flex-row md:items-center md:justify-between lg:px-12">
             <div className="max-w-2xl">
               <p className="text-sm font-semibold uppercase tracking-[0.18em] text-purple-200">
@@ -425,7 +423,7 @@ export default function Home() {
             </div>
             <Link
               to="/consultation-request/in-depth"
-              className="inline-flex min-h-12 w-full shrink-0 items-center justify-center gap-2 rounded-lg bg-[#7651C9] px-6 py-3 font-semibold text-white transition hover:bg-[#5B21B6] sm:w-auto"
+              className="inline-flex min-h-12 w-full shrink-0 items-center justify-center gap-2 rounded-lg bg-[#F0E8FC] px-6 py-3 font-semibold text-[#24074C] transition hover:bg-white sm:w-auto"
             >
               Book a Diagnostic <FiArrowRight aria-hidden="true" />
             </Link>

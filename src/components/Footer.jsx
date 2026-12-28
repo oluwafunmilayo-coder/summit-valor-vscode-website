@@ -16,7 +16,6 @@ const ecosystemLinks = [
   { label: "VentureLab Events & Training Calendar", to: "/events" },
   { label: "The Founder Room", to: "/founder-room" },
   { label: "Opportunities Board", to: "/opportunityboard" },
-  { label: "Valor Talent", to: "/valor-talent" },
   { label: "SOP Templates", to: "/blog/sop-starter-kit" },
 ];
 
@@ -67,7 +66,7 @@ export default function Footer() {
         </div>
       </section>
 
-      <footer className="bg-[#211735] py-12 text-white sm:py-16">
+      <footer className="bg-[#24074C] py-12 text-white sm:py-16">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
           <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_1fr_0.9fr] lg:gap-12">
             <div>
@@ -86,10 +85,10 @@ export default function Footer() {
                 <span className="text-xl font-semibold">Summit Valor</span>
               </Link>
               <p className="mt-5 max-w-sm leading-7 text-purple-100">
-                The record label for startups and growing businesses. We shape
-                founder ambition into strategic clarity, scalable systems, and
-                funding readiness through investor-grade plans, pitch decks,
-                SOPs, and practical execution support.
+                Summit Valor Enterprises is a strategy and management
+                consulting firm—the Record Label for Businesses. We help
+                startups and established SMEs build structured, efficient, and
+                profitable businesses.
               </p>
               <div
                 className="mt-5 flex gap-3"

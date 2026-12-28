@@ -1,11 +1,14 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { FiArrowRight, FiCheck, FiLoader, FiMail } from "react-icons/fi";
 import { Link, useSearchParams } from "react-router-dom";
 import Footer from "../components/Footer";
 import Navbar from "../components/Navbar";
 import { consultationOptions } from "../data/consultations";
-import { submitWeb3Form } from "../utils/submitWeb3Form";
+import {
+  createSubmissionMetadata,
+  submitEnquiry,
+} from "../utils/submitEnquiry";
 
 const inquiryServices = [
   consultationOptions.standard.name,
@@ -13,7 +16,6 @@ const inquiryServices = [
   "Investor & Lender Readiness Pack (Pitch Deck + Business Plan)",
   "Startup Foundation & Funding-Readiness Sprint",
   "90-Day Business Restructuring & Systems Implementation",
-  "Valor Talent",
   "Ongoing Strategic Advisory Retainer",
   "Partnership or collaboration",
   "Other",
@@ -56,6 +58,8 @@ export default function Contact() {
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState("");
+  const isSubmitting = useRef(false);
+  const submissionMetadata = useRef(null);
   const [searchParams] = useSearchParams();
   const consultationOption = searchParams.get("consultation");
   const consultation = Object.prototype.hasOwnProperty.call(
@@ -67,12 +71,23 @@ export default function Contact() {
 
   const handleSubmit = async (event) => {
     event.preventDefault();
+    if (isSubmitting.current) {
+      return;
+    }
+    isSubmitting.current = true;
     setLoading(true);
     setError("");
     const form = event.currentTarget;
 
     try {
-      await submitWeb3Form(form, "New Summit Valor contact inquiry");
+      const submission = createSubmissionMetadata(form);
+      if (
+        !submissionMetadata.current ||
+        submissionMetadata.current.fingerprint !== submission.fingerprint
+      ) {
+        submissionMetadata.current = submission;
+      }
+      await submitEnquiry(form, "contact", submissionMetadata.current);
       setSuccess(true);
       form.reset();
     } catch (submitError) {
@@ -82,6 +97,7 @@ export default function Contact() {
           : "We couldn't send your message. Please try again."
       );
     } finally {
+      isSubmitting.current = false;
       setLoading(false);
     }
   };
@@ -93,7 +109,7 @@ export default function Contact() {
     <>
       <Navbar />
       <main>
-        <section className="relative overflow-hidden bg-[#211735] pb-16 pt-36 text-white sm:pb-20 sm:pt-40">
+        <section className="relative overflow-hidden bg-[#24074C] pb-16 pt-36 text-white sm:pb-20 sm:pt-40">
           <div className="absolute -right-36 -top-20 h-[420px] w-[420px] rounded-full bg-purple-600/20 blur-[150px]" />
           <div className="relative mx-auto grid max-w-7xl gap-10 px-6 sm:px-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:px-12">
             <div>
@@ -111,7 +127,7 @@ export default function Contact() {
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Link
                   to="/consultation-request/in-depth"
-                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#7651C9] px-6 py-3 text-center font-semibold text-white transition hover:bg-[#5B21B6]"
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#F0E8FC] px-6 py-3 text-center font-semibold text-[#24074C] transition hover:bg-white"
                 >
                   Book a Diagnostic <FiArrowRight aria-hidden="true" />
                 </Link>
@@ -147,7 +163,7 @@ export default function Contact() {
           </div>
         </section>
 
-        <section id="contact-form" className="bg-[#faf8f5] py-16 sm:py-20">
+        <section id="contact-form" className="bg-[#F7F7F7] py-16 sm:py-20">
           <div className="mx-auto grid max-w-7xl gap-10 px-6 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:px-12">
             <aside className="self-start lg:sticky lg:top-28">
               <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#5B21B6]">
@@ -203,33 +219,27 @@ export default function Contact() {
               {success ? (
                 <div
                   role="status"
-                  className="rounded-2xl border border-purple-100 bg-[#faf8f5] p-7 sm:p-10"
+                  className="rounded-2xl border border-purple-100 bg-[#F7F7F7] p-7 sm:p-10"
                 >
                   <span className="mb-5 flex h-12 w-12 items-center justify-center rounded-full bg-purple-100 text-purple-700">
                     <FiCheck size={24} aria-hidden="true" />
                   </span>
                   <h2 className="text-2xl font-bold text-gray-900 sm:text-3xl">
-                    Thanks — your inquiry has been sent.
+                    Enquiry received
                   </h2>
                   <p className="mt-4 leading-7 text-gray-600">
-                    We typically respond within 1–2 business days. This
-                    message is an inquiry, not a confirmed appointment. To
-                    reserve a session, choose a consultation below and select
-                    an available time.
+                    Thank you for contacting Summit Valor Enterprises. Your
+                    enquiry has been successfully received. Our team will
+                    review it and get back to you shortly with a relevant next
+                    step. This is not a confirmed appointment or project
+                    engagement.
                   </p>
                   <div className="mt-7 flex flex-col gap-3 sm:flex-row">
                     <Link
-                      to="/consultation-request/standard"
-                      className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#5B21B6] px-5 py-3 text-center font-semibold text-white transition hover:bg-[#4C1D95]"
+                      to="/services"
+                      className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#24074C] px-5 py-3 text-center font-semibold text-white transition hover:bg-[#4C1D95]"
                     >
-                      Book 60-Minute Consultation
-                      <FiArrowRight aria-hidden="true" />
-                    </Link>
-                    <Link
-                      to="/consultation-request/in-depth"
-                      className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-[#5B21B6] px-5 py-3 text-center font-semibold text-[#5B21B6] transition hover:bg-purple-50"
-                    >
-                      Book 2-Hour Diagnostic
+                      Explore Consulting Services
                       <FiArrowRight aria-hidden="true" />
                     </Link>
                   </div>
@@ -249,11 +259,12 @@ export default function Contact() {
 
                   <form onSubmit={handleSubmit} className="mt-7 space-y-5">
                     <input
-                      type="checkbox"
+                      type="text"
                       name="botcheck"
-                      className="hidden"
+                      autoComplete="off"
                       tabIndex={-1}
                       aria-hidden="true"
+                      className="absolute -left-[10000px] h-px w-px overflow-hidden"
                     />
                     <div className="grid gap-5 sm:grid-cols-2">
                       <div>
@@ -286,6 +297,23 @@ export default function Contact() {
                           name="company"
                           autoComplete="organization"
                           maxLength={160}
+                          className={inputClassName}
+                        />
+                      </div>
+                      <div>
+                        <label
+                          htmlFor="contact-phone"
+                          className="mb-2 block font-medium text-gray-700"
+                        >
+                          Phone number{" "}
+                          <span className="font-normal">(optional)</span>
+                        </label>
+                        <input
+                          id="contact-phone"
+                          type="tel"
+                          name="phone"
+                          autoComplete="tel"
+                          maxLength={40}
                           className={inputClassName}
                         />
                       </div>
@@ -499,7 +527,7 @@ export default function Contact() {
               ].map((step) => (
                 <article
                   key={step.number}
-                  className="rounded-2xl border border-gray-200 bg-[#faf8f5] p-6 sm:p-7"
+                  className="rounded-2xl border border-gray-200 bg-[#F7F7F7] p-6 sm:p-7"
                 >
                   <span className="text-sm font-bold tracking-widest text-[#5B21B6]">
                     {step.number}
@@ -516,7 +544,7 @@ export default function Contact() {
           </div>
         </section>
 
-        <section className="bg-[#faf8f5] py-16 sm:py-20">
+        <section className="bg-[#F7F7F7] py-16 sm:py-20">
           <div className="mx-auto max-w-4xl px-6 sm:px-8">
             <div className="text-center">
               <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#5B21B6]">
@@ -550,7 +578,7 @@ export default function Contact() {
           </div>
         </section>
 
-        <section className="bg-[#211735] py-16 text-white sm:py-20">
+        <section className="bg-[#24074C] py-16 text-white sm:py-20">
           <div className="mx-auto max-w-5xl px-6 text-center sm:px-8">
             <p className="text-sm font-semibold uppercase tracking-[0.2em] text-purple-300">
               PREFER TO BOOK DIRECTLY?
@@ -572,7 +600,7 @@ export default function Contact() {
               </Link>
               <Link
                 to="/consultation-request/in-depth"
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#7651C9] px-6 py-3 font-semibold text-white transition hover:bg-[#5B21B6]"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#F0E8FC] px-6 py-3 font-semibold text-[#24074C] transition hover:bg-white"
               >
                 2-Hour Operations Diagnostic
                 <FiArrowRight aria-hidden="true" />

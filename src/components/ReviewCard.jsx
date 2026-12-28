@@ -22,7 +22,7 @@ export default function ReviewCard({ review }) {
       <div className="mt-6 flex items-center gap-4 border-t border-slate-200 pt-4">
         <img
           src={review.image}
-          alt=""
+          alt={review.name}
           width="56"
           height="56"
           className="h-14 w-14 rounded-full object-cover"

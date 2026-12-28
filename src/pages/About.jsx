@@ -35,24 +35,23 @@ export default function About() {
     <div className="bg-white text-[#24212B]">
       <Navbar />
       <main className="pt-20">
-        <section className="bg-[#211735] text-white">
+        <section className="bg-[#24074C] text-white">
           <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-[1fr_0.85fr] lg:gap-16 lg:px-12 lg:py-24">
             <div className="max-w-2xl">
               <p className="text-sm font-semibold uppercase tracking-[0.2em] text-purple-200">
-                About Summit Valor
+                SUMMIT VALOR ENTERPRISES · THE RECORD LABEL FOR BUSINESSES
               </p>
               <h1 className="mt-5 text-4xl font-semibold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
-                Ambition deserves an operating system.
+                A strategy and management consulting firm for business growth.
               </h1>
               <p className="mt-6 text-lg leading-8 text-slate-200">
-                We bridge the gap between a founder&apos;s ambition and
-                investor-ready operational execution—bringing strategy,
-                structure, and practical implementation into one clear path
-                forward.
+                We help startups and established SMEs build structured,
+                efficient, and profitable businesses through strategy,
+                management, and implementation.
               </p>
               <Link
                 to="/consultation-request/in-depth"
-                className="mt-8 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-[#7651C9] px-6 py-3 font-semibold text-white transition hover:bg-[#5B21B6] sm:w-auto"
+                className="mt-8 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-[#F0E8FC] px-6 py-3 font-semibold text-[#24074C] transition hover:bg-white sm:w-auto"
               >
                 Book a Diagnostic <FiArrowRight aria-hidden="true" />
               </Link>
@@ -71,11 +70,11 @@ export default function About() {
         <section className="py-16 sm:py-20 lg:py-24">
           <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-[0.75fr_1.25fr] lg:gap-20 lg:px-12">
             <div>
-              <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#5B21B6]">
-                Our story
+              <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#24074C]">
+                Strategy &amp; Management Consulting
               </p>
               <h2 className="mt-4 text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
-                Build the business behind the big idea.
+                The Record Label for Businesses.
               </h2>
             </div>
             <div className="space-y-5 text-base leading-8 text-slate-600 sm:text-lg">
@@ -86,23 +85,20 @@ export default function About() {
                 partners and funders expect.
               </p>
               <p>
-                Summit Valor exists to close that gap. We work with startups
-                and growing businesses to turn ambition into a stronger
-                operating foundation—from strategic direction and documented
-                workflows to funding-readiness preparation and hands-on
-                implementation.
+                Summit Valor Enterprises is a strategy and management
+                consulting firm. We work with startups and established SMEs
+                to build structured, efficient, and profitable businesses.
               </p>
               <p>
                 Our work starts with your stage and your real operating
-                context. We make the next steps practical, help the right
-                systems take root, and connect businesses with vetted talent
-                when execution needs more hands.
+                context. We make the next steps practical and help the right
+                systems take root.
               </p>
             </div>
           </div>
         </section>
 
-        <section className="bg-[#F8F6FC] py-16 sm:py-20 lg:py-24">
+        <section className="bg-[#F0E8FC] py-16 sm:py-20 lg:py-24">
           <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
             <div className="max-w-2xl">
               <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#5B21B6]">
@@ -132,7 +128,7 @@ export default function About() {
         </section>
 
         <section className="py-16 sm:py-20">
-          <div className="mx-auto grid max-w-7xl gap-7 rounded-2xl bg-[#211735] px-6 py-8 text-white sm:px-9 sm:py-10 lg:grid-cols-[1fr_auto] lg:items-center lg:px-12">
+          <div className="mx-auto grid max-w-7xl gap-7 rounded-2xl bg-[#24074C] px-6 py-8 text-white sm:px-9 sm:py-10 lg:grid-cols-[1fr_auto] lg:items-center lg:px-12">
             <div className="max-w-3xl">
               <p className="text-sm font-semibold uppercase tracking-[0.18em] text-purple-200">
                 The Founder Room &amp; ecosystem

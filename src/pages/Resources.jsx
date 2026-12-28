@@ -195,7 +195,7 @@ export default function Resources() {
                 Practical Tools for Your Next Business Step.
               </h1>
               <p className="mt-6 max-w-3xl text-lg leading-8 text-gray-600">
-                Explore practical resources designed to help you develop your
+                Browse free guides and paid digital tools to help you develop
                 business ideas, assess your operations, and build stronger
                 foundations for sustainable growth.
               </p>
@@ -275,13 +275,13 @@ export default function Resources() {
           </div>
         </section>
 
-        <section className="bg-[#F5F5F7] py-16 sm:py-20">
+        <section id="paid-resources" className="bg-[#F5F5F7] py-16 sm:py-20">
           <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
             <Reveal className="mb-10">
               <SectionIntro
-                eyebrow="Digital Products"
-                title="Practical Resources for Better Businesses."
-                description="Ready-to-use tools to help you organise your processes and make business operations easier to manage."
+                eyebrow="Paid Resources & Shop"
+                title="Practical tools for better businesses."
+                description="Shop ready-to-use digital products to organise your processes and make business operations easier to manage."
               />
             </Reveal>
             <Reveal>
@@ -307,7 +307,7 @@ export default function Resources() {
           </div>
         </section>
 
-        <section className="bg-[#F5F5F7] py-16 sm:py-20">
+        <section id="free-resources" className="bg-[#F5F5F7] py-16 sm:py-20">
           <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
             <Reveal>
               <SectionIntro

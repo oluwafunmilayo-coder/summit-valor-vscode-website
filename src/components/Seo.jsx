@@ -3,16 +3,16 @@ import { useLocation } from "react-router-dom";
 
 const pageMeta = {
   "/": [
-    "The Record Label for Startups & Growing Businesses | Summit Valor",
-    "Summit Valor is the record label for startups and growing businesses, building strategic clarity, scalable systems, investor-grade pitch decks and business plans, SOPs, funding readiness, and execution talent.",
+    "Strategy & Management Consulting | Summit Valor Enterprises",
+    "Summit Valor Enterprises is a strategy and management consulting firm helping startups and established SMEs build structured, efficient, and profitable businesses. The Record Label for Businesses.",
   ],
   "/about": [
-    "About Summit Valor | Practical Business Consulting",
-    "Summit Valor bridges founder ambition and investor-ready execution through consulting, practical systems, The Founder Room, and curated funding opportunities.",
+    "About Summit Valor Enterprises | Strategy & Management Consulting",
+    "Summit Valor Enterprises is the strategy and management consulting firm behind The Record Label for Businesses, helping startups and SMEs build structured, efficient, profitable businesses.",
   ],
   "/services": [
-    "Business Consulting Services | Summit Valor",
-    "Build structure and funding readiness with investor-grade pitch decks, business plans, SOPs, startup sprints, business restructuring, Valor Talent, and advisory.",
+    "Strategy & Management Consulting Services | Summit Valor",
+    "Explore Summit Valor's Strategy & Advisory, Operations & Management, and Growth & Business Development consulting services for startups and SMEs.",
   ],
   "/services/business-idea-assessment": [
     "Business Idea Assessment | Summit Valor",
@@ -33,10 +33,6 @@ const pageMeta = {
   "/reviews": [
     "Client Reviews | Summit Valor",
     "Read Summit Valor client testimonials, see the 4.8-star Google rating, and verify reviews on Google.",
-  ],
-  "/valor-talent": [
-    "Valor Talent | The Right People. The Right Team. The Right Growth.",
-    "Valor Talent helps startups and growing businesses source the right people, define team roles, improve team management, and develop existing employees.",
   ],
   "/industries": [
     "Industries We Support | Summit Valor",

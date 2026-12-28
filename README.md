@@ -1,16 +1,52 @@
-# React + Vite
+# Summit Valor Enterprises
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The Summit Valor website is a React and Vite application deployed on Vercel.
+Enquiry and consultation forms use the Vercel serverless function at
+`/api/contact` to validate submissions and deliver emails with Resend.
 
-Currently, two official plugins are available:
+## Email configuration
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. Create a Resend account and verify `summitvalor.com.ng` (or the approved
+   sending domain) with the DNS records Resend provides.
+2. Set these **server-side** environment variables in the Vercel project:
+   - `RESEND_API_KEY`: a Resend API key with permission to send from the
+     verified domain.
+   - `RESEND_EMAIL_DOMAIN`: the verified domain only, for example
+     `summitvalor.com.ng`. The sender address is `hello@<domain>`.
+3. Configure the variables for the Production environment and redeploy. Only
+   enable Preview email delivery when you intend to send real test emails.
+4. The admin notification destination is `hello@summitvalor.com.ng`. Each
+   contact or consultation submission also sends an acknowledgement to the
+   submitted email address.
 
-## React Compiler
+For local development, put those variables in a private `.env.local` file
+and never commit it. `npm run dev` provides `/api/contact` through a local
+Vite middleware that calls the same server-side handler. Valid local form
+submissions send real emails, so use a controlled inbox when testing. The
+Vercel CLI (`vercel dev`) is also supported. Do not prefix mail credentials
+with `VITE_`: Vite-prefixed variables are exposed to browser code.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+The API validates the submitted fields and same-origin request, checks a
+honeypot field, applies a best-effort per-instance IP submission limit, and
+uses Resend idempotency keys to reduce duplicate email sends. Vercel serverless
+instances do not share in-memory rate-limit state; enable Vercel Firewall or a
+shared rate-limit service for stronger production-wide abuse protection.
 
-## Expanding the ESLint configuration
+A successful form state means Resend accepted both email requests. It does not
+guarantee delivery to the recipient's inbox; monitor Resend delivery events
+and confirm that SPF, DKIM, and DMARC are configured for the sending domain.
+The Vercel SPA rewrite intentionally excludes `/api/*` so the contact function
+is not rewritten to the static React entry point.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Validation
+
+Run the production build and the API handler tests:
+
+```sh
+npm run build
+npm test
+```
+
+The API tests mock the Resend endpoint and do not send real emails. After
+deploying with verified credentials, test with a controlled inbox and confirm
+both the admin notification and client acknowledgement arrive.

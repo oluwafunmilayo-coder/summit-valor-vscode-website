@@ -1,5 +1,4 @@
-import { FiArrowRight, FiExternalLink, FiStar } from "react-icons/fi";
-import { Link } from "react-router-dom";
+import { FiExternalLink, FiStar } from "react-icons/fi";
 import Footer from "../components/Footer";
 import Navbar from "../components/Navbar";
 import ReviewCard from "../components/ReviewCard";
@@ -60,29 +59,6 @@ export default function Reviews() {
               Verify &amp; Read All Reviews on Google{" "}
               <FiExternalLink aria-hidden="true" />
             </a>
-          </div>
-        </section>
-
-        <section className="bg-[#F8F6FC] py-14 sm:py-16">
-          <div className="mx-auto flex max-w-7xl flex-col gap-6 px-5 sm:px-8 md:flex-row md:items-center md:justify-between lg:px-12">
-            <div className="max-w-2xl">
-              <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#5B21B6]">
-                Your business, your next step
-              </p>
-              <h2 className="mt-3 text-2xl font-semibold sm:text-3xl">
-                Let&apos;s turn the challenge into a clear plan.
-              </h2>
-              <p className="mt-3 leading-7 text-slate-600">
-                Book a focused conversation about your business priorities,
-                operations, and readiness to grow.
-              </p>
-            </div>
-            <Link
-              to="/consultation-request/in-depth"
-              className="inline-flex min-h-12 w-full shrink-0 items-center justify-center gap-2 rounded-lg bg-[#5B21B6] px-6 py-3 font-semibold text-white transition hover:bg-[#4C1D95] sm:w-auto"
-            >
-              Book a Diagnostic <FiArrowRight aria-hidden="true" />
-            </Link>
           </div>
         </section>
       </main>

@@ -1,6 +1,7 @@
 import { FiArrowRight, FiCheck } from "react-icons/fi";
 import { Link } from "react-router-dom";
 import Footer from "../components/Footer";
+import Process from "../components/Process";
 import Navbar from "../components/Navbar";
 
 const clarityBooking = "/consultation-request/standard";
@@ -56,23 +57,58 @@ const diagnosticDeliverables = [
   "Step-by-step roadmap with prioritized actions",
 ];
 
+const consultingDepartments = [
+  {
+    name: "Strategy & Advisory",
+    services: [
+      "Business strategy and planning",
+      "Business model development",
+      "Feasibility studies and market research",
+      "Business restructuring",
+      "Strategic planning",
+    ],
+  },
+  {
+    name: "Operations & Management",
+    services: [
+      "Business operations consulting",
+      "SOP and workflow development",
+      "Organisational structuring",
+      "Process improvement",
+      "CRM and automation",
+      "Management systems",
+    ],
+  },
+  {
+    name: "Growth & Business Development",
+    services: [
+      "Business development",
+      "Market positioning",
+      "Strategic partnerships",
+      "Business expansion",
+      "Investment readiness",
+      "Business performance improvement",
+    ],
+  },
+];
+
 export default function Services() {
   return (
     <div className="bg-white text-[#24212B]">
       <Navbar />
       <main className="pt-20">
-        <section className="bg-[#211735] text-white">
+        <section className="bg-[#24074C] text-white">
           <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24">
             <p className="text-sm font-semibold uppercase tracking-[0.2em] text-purple-200">
-              Strategy · Systems · Readiness
+              Strategy &amp; Management Consulting
             </p>
             <h1 className="mt-5 max-w-4xl text-4xl font-semibold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
               From a clear next step to a business built to scale.
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-8 text-purple-100">
               A practical value ladder for founders: start with clarity, build
-              investor-grade structure and funding readiness, then scale
-              execution with vetted talent and ongoing advisory.
+              investor-grade structure and funding readiness, then strengthen
+              execution with practical support and ongoing advisory.
             </p>
             <Link
               to={diagnosticBooking}
@@ -82,6 +118,44 @@ export default function Services() {
             </Link>
           </div>
         </section>
+
+        <section className="bg-[#F7F7F7] py-16 sm:py-20">
+          <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+            <div className="max-w-3xl">
+              <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#24074C]">
+                Our consulting departments
+              </p>
+              <h2 className="mt-4 text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
+                Practical support across the business lifecycle.
+              </h2>
+            </div>
+            <div className="mt-8 grid gap-5 lg:grid-cols-3">
+              {consultingDepartments.map(({ name, services }) => (
+                <article
+                  key={name}
+                  className="rounded-2xl border border-purple-100 bg-white p-6 sm:p-7"
+                >
+                  <h3 className="text-xl font-semibold text-[#24074C]">
+                    {name}
+                  </h3>
+                  <ul className="mt-5 space-y-3">
+                    {services.map((service) => (
+                      <li key={service} className="flex gap-3 leading-6 text-gray-700">
+                        <FiCheck
+                          aria-hidden="true"
+                          className="mt-1 shrink-0 text-[#24074C]"
+                        />
+                        {service}
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <Process />
 
         <section id="consultation-options" className="py-16 sm:py-20 lg:py-24">
           <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
@@ -106,7 +180,7 @@ export default function Services() {
                 <h3 className="mt-3 text-2xl font-semibold">
                   60-Minute Strategy &amp; Clarity Consultation
                 </h3>
-                <p className="mt-5 text-3xl font-semibold text-[#211735]">
+                <p className="mt-5 text-3xl font-semibold text-[#24074C]">
                   ₦35,000
                 </p>
                 <p className="mt-5 font-semibold">For</p>
@@ -139,7 +213,7 @@ export default function Services() {
                 <h3 className="mt-3 text-2xl font-semibold">
                   2-Hour Operations &amp; Funding-Readiness Diagnostic
                 </h3>
-                <p className="mt-5 text-3xl font-semibold text-[#211735]">
+                <p className="mt-5 text-3xl font-semibold text-[#24074C]">
                   ₦60,000
                 </p>
                 <p className="mt-5 font-semibold">For</p>
@@ -172,7 +246,7 @@ export default function Services() {
           </div>
         </section>
 
-        <section className="bg-[#F8F6FC] py-16 sm:py-20 lg:py-24">
+        <section className="bg-[#F0E8FC] py-16 sm:py-20 lg:py-24">
           <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
             <div className="max-w-3xl">
               <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#5B21B6]">
@@ -242,17 +316,18 @@ export default function Services() {
             </div>
             <div className="mt-9 grid gap-5 lg:grid-cols-2">
               <article className="rounded-2xl border border-purple-100 p-6 sm:p-8">
-                <h3 className="text-2xl font-semibold">Valor Talent</h3>
+                <h3 className="text-2xl font-semibold">
+                  Growth &amp; Business Development
+                </h3>
                 <p className="mt-3 leading-7 text-gray-600">
-                  Vetted operational and administrative professionals matched
-                  to your documented workflows, role requirements, and business
-                  needs.
+                  Improve market positioning, develop strategic partnerships,
+                  and plan for sustainable business expansion.
                 </p>
                 <Link
                   to={diagnosticBooking}
                   className="mt-6 inline-flex min-h-11 items-center gap-2 font-semibold text-[#5B21B6] hover:text-[#4C1D95]"
                 >
-                  Discuss your talent needs <FiArrowRight aria-hidden="true" />
+                  Discuss your growth goals <FiArrowRight aria-hidden="true" />
                 </Link>
               </article>
               <article className="rounded-2xl border border-purple-100 p-6 sm:p-8">
@@ -276,7 +351,7 @@ export default function Services() {
           </div>
         </section>
 
-        <section className="bg-[#211735] py-14 text-white sm:py-16">
+        <section className="bg-[#24074C] py-14 text-white sm:py-16">
           <div className="mx-auto flex max-w-7xl flex-col gap-6 px-5 sm:px-8 md:flex-row md:items-center md:justify-between lg:px-12">
             <div>
               <p className="text-sm font-semibold uppercase tracking-[0.18em] text-purple-200">
@@ -288,7 +363,7 @@ export default function Services() {
             </div>
             <Link
               to={diagnosticBooking}
-              className="inline-flex min-h-12 w-full shrink-0 items-center justify-center gap-2 rounded-lg bg-[#7651C9] px-6 py-3 font-semibold text-white transition hover:bg-[#5B21B6] sm:w-auto"
+              className="inline-flex min-h-12 w-full shrink-0 items-center justify-center gap-2 rounded-lg bg-[#F0E8FC] px-6 py-3 font-semibold text-[#24074C] transition hover:bg-white sm:w-auto"
             >
               Book a Diagnostic <FiArrowRight aria-hidden="true" />
             </Link>

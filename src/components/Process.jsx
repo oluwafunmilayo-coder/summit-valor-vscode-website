@@ -10,30 +10,31 @@ export default function Process() {
   const steps = [
     {
       number: "01",
-      title: "Discover",
+      title: "Enquire",
       icon: <FiSearch size={26} />,
       description:
-        "We begin by understanding your business, identifying bottlenecks, and uncovering the operational gaps holding you back.",
+        "Tell us about your business, goals, and the challenge you want to address. You can submit an enquiry or book one of the consultations listed below.",
     },
     {
-      title: "Design",
+      number: "02",
+      title: "Assess fit",
       icon: <FiLayers size={26} />,
       description:
-        "We create workflows, SOPs, systems, and operational structures tailored specifically to how your business operates.",
+        "We review your needs, ask clarifying questions, and assess whether our expertise and approach are a good fit for your business.",
     },
     {
       number: "03",
-      title: "Implement",
+      title: "Agree the scope",
       icon: <FiSettings size={26} />,
       description:
-        "We integrate the systems into your daily operations, ensuring your team has clarity, accountability, and consistency.",
+        "For tailored engagements, we share a proposal covering the agreed deliverables, timeline, and fees. Work begins only after you review and approve the scope.",
     },
     {
       number: "04",
-      title: "Optimize",
+      title: "Deliver and review",
       icon: <FiTrendingUp size={26} />,
       description:
-        "Operations are continuously refined as your business grows, helping you scale with confidence instead of complexity.",
+        "We deliver the agreed work, communicate progress, and review outcomes together before confirming any further support.",
     },
   ];
 
@@ -62,8 +63,8 @@ export default function Process() {
           </h2>
 
           <p className="mt-6 text-lg leading-8 text-gray-600">
-            Every engagement follows a structured approach designed to build
-            lasting operational excellence, not temporary fixes.
+            A clear, collaborative process helps you understand what to expect
+            before any tailored consulting work begins.
           </p>
         </motion.div>
 

@@ -1,7 +1,7 @@
 export const reviews = [
   {
     name: "Abraham Titilope",
-    attribution: "TAO CRE8 & CO.",
+    attribution: "Founder, TAO CRE8 & CO.",
     image: "/abraham-titilope.png",
     rating: 4,
     content:

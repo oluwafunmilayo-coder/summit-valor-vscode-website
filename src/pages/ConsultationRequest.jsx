@@ -1,11 +1,14 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { FiArrowLeft, FiExternalLink, FiLoader } from "react-icons/fi";
 import { Link, Navigate, useParams } from "react-router-dom";
 import Footer from "../components/Footer";
 import Navbar from "../components/Navbar";
 import { consultationOptions } from "../data/consultations";
-import { submitWeb3Form } from "../utils/submitWeb3Form";
+import {
+  createSubmissionMetadata,
+  submitEnquiry,
+} from "../utils/submitEnquiry";
 
 const bookingUrl =
   "https://calendar.zoho.com/zc/view/slot-booking/0801123cc907696a26b97f2861fbe2480000256cc47d898c78c0b6791873ba76c7522b60168515bd934faeb14ad2d05f6d60561986413cee07700de8290dfc8e";
@@ -22,6 +25,8 @@ export default function ConsultationRequest() {
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState("");
+  const isSubmitting = useRef(false);
+  const submissionMetadata = useRef(null);
 
   if (!consultation) {
     return <Navigate to="/services#consultation-options" replace />;
@@ -29,15 +34,23 @@ export default function ConsultationRequest() {
 
   const handleSubmit = async (event) => {
     event.preventDefault();
+    if (isSubmitting.current) {
+      return;
+    }
+    isSubmitting.current = true;
     setLoading(true);
     setError("");
     const form = event.currentTarget;
 
     try {
-      await submitWeb3Form(
-        form,
-        `Consultation request: ${consultation.name}`
-      );
+      const submission = createSubmissionMetadata(form);
+      if (
+        !submissionMetadata.current ||
+        submissionMetadata.current.fingerprint !== submission.fingerprint
+      ) {
+        submissionMetadata.current = submission;
+      }
+      await submitEnquiry(form, "consultation", submissionMetadata.current);
       setSuccess(true);
     } catch (submitError) {
       setError(
@@ -46,6 +59,7 @@ export default function ConsultationRequest() {
           : "We couldn't send your request. Please try again."
       );
     } finally {
+      isSubmitting.current = false;
       setLoading(false);
     }
   };
@@ -91,7 +105,7 @@ export default function ConsultationRequest() {
             transition={{ duration: reduceMotion ? 0 : 0.5, ease: "easeOut" }}
             className="mt-8 overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm"
           >
-            <div className="bg-[#211735] px-6 py-6 text-white sm:px-8">
+            <div className="bg-[#24074C] px-6 py-6 text-white sm:px-8">
               <p className="text-sm font-semibold uppercase tracking-[0.15em] text-purple-300">
                 Selected consultation
               </p>
@@ -117,8 +131,10 @@ export default function ConsultationRequest() {
                   Thank you — your consultation request is received
                 </h2>
                 <p className="mt-3 leading-7 text-gray-600">
-                  Your details have been sent to Summit Valor. Choose an
-                  available appointment time below to continue booking.
+                  Thank you for contacting Summit Valor Enterprises. Your
+                  enquiry has been successfully received. Our team will
+                  review your submission and get back to you shortly. Choose
+                  an available appointment time below to continue booking.
                 </p>
                 <div className="mt-6 overflow-hidden rounded-xl border border-gray-200 bg-white">
                   <iframe
@@ -153,11 +169,12 @@ export default function ConsultationRequest() {
             ) : (
               <form onSubmit={handleSubmit} className="space-y-6 p-6 sm:p-8">
                 <input
-                  type="checkbox"
+                type="text"
                   name="botcheck"
-                  className="hidden"
+                autoComplete="off"
                   tabIndex={-1}
                   aria-hidden="true"
+                className="absolute -left-[10000px] h-px w-px overflow-hidden"
                 />
                 <input
                   type="hidden"

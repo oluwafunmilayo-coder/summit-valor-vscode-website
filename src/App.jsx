@@ -15,7 +15,6 @@ import Industries from "./pages/Industries";
 import Services from "./pages/Services";
 import ServiceDetail from "./pages/ServiceDetail";
 import Reviews from "./pages/Reviews";
-import ValorTalent from "./pages/ValorTalent";
 import Resources from "./pages/Resources";
 import WhyYourBusinessFeelsChaotic from "./pages/WhyYourBusinessFeelsChaotic";
 import SmartFounderDelegationPlaybook from "./pages/SmartFounderDelegationPlaybook";
@@ -71,7 +70,10 @@ function App() {
           <Route path="/services" element={<Services />} />
           <Route path="/services/:serviceSlug" element={<ServiceDetail />} />
           <Route path="/reviews" element={<Reviews />} />
-          <Route path="/valor-talent" element={<ValorTalent />} />
+          <Route
+            path="/valor-talent"
+            element={<Navigate to="/services" replace />}
+          />
           <Route path="/industries" element={<Industries />} />
           <Route path="/resources" element={<Resources />} />
           <Route path="/blog" element={<Blog />} />

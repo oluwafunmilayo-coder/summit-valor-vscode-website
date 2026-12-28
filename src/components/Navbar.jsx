@@ -13,7 +13,6 @@ const resources = [
   { label: "VentureLab Events & Training Calendar", to: "/events" },
   { label: "The Founder Room", to: "/founder-room" },
   { label: "Opportunities Board", to: "/opportunityboard" },
-  { label: "Valor Talent", to: "/valor-talent" },
   { label: "SOP Templates", to: "/blog/sop-starter-kit" },
 ];
 
@@ -34,7 +33,7 @@ export default function Navbar() {
     <header>
       <nav
         aria-label="Main navigation"
-        className="fixed left-0 top-0 z-50 w-full border-b border-white/10 bg-[#211735]/95 text-white shadow-sm backdrop-blur-md"
+        className="fixed left-0 top-0 z-50 w-full border-b border-white/10 bg-[#24074C]/95 text-white shadow-sm backdrop-blur-md"
       >
         <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-12">
           <Link
@@ -118,7 +117,7 @@ export default function Navbar() {
         {menuOpen && (
           <div
             id="mobile-navigation"
-            className="border-t border-white/10 bg-[#211735] px-5 py-4 shadow-lg sm:px-8 lg:hidden"
+            className="border-t border-white/10 bg-[#24074C] px-5 py-4 shadow-lg sm:px-8 lg:hidden"
           >
             <div className="mx-auto flex max-w-7xl flex-col gap-1">
               {navigationLinks.map(({ label, to }) => (

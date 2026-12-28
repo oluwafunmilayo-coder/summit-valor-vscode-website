@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { FiArrowLeft } from "react-icons/fi";
+import { FiArrowLeft, FiArrowUpRight } from "react-icons/fi";
 import Footer from "../components/Footer";
 import Navbar from "../components/Navbar";
 
@@ -163,6 +163,15 @@ export default function SOPStarterKit() {
               <p className="leading-8 text-gray-600">
                 That's what the SOP Starter Kit gives you — a starting point, not a project. Download it, fill in the first template today, and hand off one piece of work you're currently holding onto by memory alone.
               </p>
+              <a
+                href="https://selar.com/e894392463"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[#5B21B6] px-5 py-3 font-semibold text-white transition hover:bg-[#4C1D95] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5B21B6]"
+              >
+                Get the SOP Starter Template
+                <FiArrowUpRight aria-hidden="true" />
+              </a>
             </div>
           </article>
         </section>
