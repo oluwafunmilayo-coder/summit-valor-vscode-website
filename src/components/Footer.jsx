@@ -8,6 +8,7 @@ const quickLinks = [
   { label: "About Summit Valor", to: "/about" },
   { label: "Client Reviews", to: "/reviews" },
   { label: "Blog", to: "/blog" },
+  { label: "Resources", to: "/resources" },
   { label: "Contact", to: "/contact" },
 ];
 
@@ -68,7 +69,7 @@ export default function Footer() {
 
       <footer className="bg-[#24074C] py-12 text-white sm:py-16">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-          <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_1fr_0.9fr] lg:gap-12">
+          <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_1fr] lg:gap-12">
             <div>
               <Link
                 to="/"
@@ -145,21 +146,6 @@ export default function Footer() {
               </ul>
             </div>
 
-            <div>
-              <h3 className="text-sm font-semibold uppercase tracking-[0.16em] text-white">
-                Start a Conversation
-              </h3>
-              <p className="mt-5 leading-7 text-purple-100">
-                Choose a consultation to talk through your business stage,
-                priorities, and next steps.
-              </p>
-              <Link
-                to="/consultation-request/in-depth"
-                className="mt-4 inline-flex min-h-11 items-center gap-2 font-semibold text-purple-200 transition hover:text-white"
-              >
-                Book a Diagnostic <FiArrowRight aria-hidden="true" />
-              </Link>
-            </div>
           </div>
 
           <div className="mt-10 border-t border-white/15 pt-6 text-sm text-purple-200">
