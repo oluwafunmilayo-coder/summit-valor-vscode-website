@@ -406,6 +406,45 @@ const opportunities = [
     sourceUrl: "https://www.rmbnigeria.com/activities/ybic",
     sourceLabel: "Official challenge details (verified 26 Dec 2026)",
   },
+  {
+    title: "NLBS 2027 Startup Pitch Arena",
+    sectors: allSectors,
+    category: "Startup pitch arena & investor access",
+    location: "Lagos, Nigeria · in person",
+    deadline:
+      "Applications close 28 February 2027 at 11:59 PM WAT. The live pitch is 15 March 2027.",
+    status: "Applications open — closes 28 Feb 2027",
+    statusType: "available",
+    description:
+      "An investor-access pitch arena at the Nigeria 2.0 Leadership Business Summit. It is an investment marketplace, not a cash-prize competition.",
+    eligibility:
+      "For CAC-registered Nigerian startups at least six months old, no more than five years old, at pre-seed or seed stage, with a working product or prototype and evidence of traction. The founder or CEO must pitch in person in Lagos and be seeking ₦10 million–₦100 million. Regulated businesses need the required licence.",
+    benefit:
+      "Applications are free. Selected Top 50 startups must pay a ₦250,000 exhibition fee by 10 March 2027. Top 50 receive exhibition and investor networking; the Top 10 pitch live and receive national recognition and investor access. There are no cash prizes.",
+    url: "https://www.nlbs.com.ng/startup-pitch/",
+    cta: "Review criteria and apply",
+    sourceUrl: "https://www.nlbs.com.ng/startup-pitch/",
+    sourceLabel: "Official NLBS 2027 Pitch Arena page (verified 29 Dec 2026)",
+  },
+  {
+    title: "Nigeria 2.0 Talent Fund · 2027 Intake",
+    sectors: allSectors,
+    category: "Youth skills, jobs & capital programme",
+    location: "Nigeria · all 36 states and the FCT",
+    deadline: "Applications run 1–31 January 2027.",
+    status: "Opens 1 Jan 2027",
+    statusType: "upcoming",
+    description:
+      "A youth talent programme selecting applicants for skills, jobs and capital pathways. It is not advertised as a guaranteed cash grant or job placement.",
+    eligibility:
+      "Nigerians aged 18–35 may apply, including open applicants. Beneficiaries must commit five hours per week for 12 weeks. This intake also accepts referrals from FUNAAB, NITDA or BOI; NYSC referrals are not included.",
+    benefit:
+      "Applying is free, and training is free for beneficiaries. The organizer does not specify guaranteed employment or a cash award amount. Prepare a one-minute video; applicants to the jobs track also need a CV PDF.",
+    url: "https://www.nlbs.com.ng/talentnigeria20/",
+    cta: "Apply for the Talent Fund",
+    sourceUrl: "https://www.nlbs.com.ng/talentnigeria20/",
+    sourceLabel: "Official Nigeria 2.0 2027 intake page (verified 29 Dec 2026)",
+  },
 ];
 
 const monitoredOpportunities = [
@@ -679,7 +718,7 @@ export default function Opportunities() {
               applying.
             </p>
             <p className="mt-5 text-sm text-purple-200">
-              Researched and refreshed 22 December 2026. Expired 2026 calls have
+              Researched and refreshed 29 December 2026. Expired 2026 calls have
               been removed. Dates and programme availability can change; confirm
               details directly with each organiser.
             </p>
