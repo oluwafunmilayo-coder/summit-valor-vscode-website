@@ -10,7 +10,8 @@ import {
 import { Link } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
-import SOPStarterTemplateCard from "../components/SOPStarterTemplateCard";
+import DigitalProductCard from "../components/DigitalProductCard";
+import digitalProducts from "../data/digitalProducts";
 
 const reportContents = [
   "Executive Summary",
@@ -285,7 +286,13 @@ export default function Resources() {
               />
             </Reveal>
             <Reveal>
-              <SOPStarterTemplateCard showBenefits />
+              {digitalProducts.map((product) => (
+                <DigitalProductCard
+                  key={product.id}
+                  product={product}
+                  showBenefits
+                />
+              ))}
             </Reveal>
             <Reveal className="mt-6">
               <article className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8">

@@ -16,6 +16,7 @@ import Services from "./pages/Services";
 import ServiceDetail from "./pages/ServiceDetail";
 import Reviews from "./pages/Reviews";
 import Resources from "./pages/Resources";
+import DigitalStore from "./pages/DigitalStore";
 import WhyYourBusinessFeelsChaotic from "./pages/WhyYourBusinessFeelsChaotic";
 import SmartFounderDelegationPlaybook from "./pages/SmartFounderDelegationPlaybook";
 import Blog from "./pages/Blog";
@@ -76,6 +77,7 @@ function App() {
           />
           <Route path="/industries" element={<Industries />} />
           <Route path="/resources" element={<Resources />} />
+          <Route path="/store" element={<DigitalStore />} />
           <Route path="/blog" element={<Blog />} />
           <Route
             path="/blog/you-dont-have-to-build-your-business-alone"

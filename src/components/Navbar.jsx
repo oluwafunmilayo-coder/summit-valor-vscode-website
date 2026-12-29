@@ -13,6 +13,7 @@ const resources = [
   { label: "VentureLab Events & Training Calendar", to: "/events" },
   { label: "The Founder Room", to: "/founder-room" },
   { label: "Opportunities Board", to: "/opportunityboard" },
+  { label: "Digital Store", to: "/store" },
   { label: "SOP Templates", to: "/blog/sop-starter-kit" },
 ];
 

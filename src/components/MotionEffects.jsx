@@ -80,7 +80,7 @@ export function ScrollReveals() {
           }
         });
       },
-      { threshold: 0.08, rootMargin: "0px 0px -32px 0px" }
+      { threshold: 0, rootMargin: "0px 0px -32px 0px" }
     );
 
     sections.forEach((element) => observer.observe(element));

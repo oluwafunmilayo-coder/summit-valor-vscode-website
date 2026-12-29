@@ -62,6 +62,10 @@ const pageMeta = {
     "Business Resources & Summit Operations Blueprint | Summit Valor",
     "Explore practical business resources, the Summit Operations Blueprint sample report, and tools for aspiring entrepreneurs and growing businesses.",
   ],
+  "/store": [
+    "Digital Store | Summit Valor",
+    "Shop practical digital templates, workbooks, and business guides from Summit Valor. New digital products will be added as they become available.",
+  ],
   "/blog": [
     "Summit Valor Insights | Business and Entrepreneurial Growth",
     "Explore practical insights on business strategy, entrepreneurship, operations, systems, and sustainable growth.",
