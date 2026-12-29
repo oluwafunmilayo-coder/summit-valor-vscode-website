@@ -528,7 +528,7 @@ function OpportunityCard({ item, index }) {
 
   return (
     <motion.article
-      initial={{ opacity: 0, y: 18 }}
+      initial={false}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.45, delay: Math.min(index * 0.04, 0.2) }}
